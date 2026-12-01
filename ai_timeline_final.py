@@ -259,6 +259,7 @@ data = [
     ("Amazon Nova Pro", "Amazon", "2024-12-03", True),
     ("Amazon Nova Premier", "Amazon", "2025-04-30", True),
     ("Amazon Nova 2 Pro", "Amazon", "2025-12-02", True),
+    ("Amazon Ergo", "Amazon", "2026-12-01", True),  # acik agirlikli
 
     # Cohere (Command) - Closed Source
     ("Command R", "Cohere", "2024-03-11", True),
@@ -541,6 +542,7 @@ short_labels = {
     "Amazon Nova Pro":      "Pro",
     "Amazon Nova Premier":  "Premier",
     "Amazon Nova 2 Pro":    "2 Pro",
+    "Amazon Ergo":          "Ergo",
 
     # Cohere Command
     "Command R":            "R",
@@ -572,7 +574,7 @@ series_name = {
     "Xiaomi":       "MiMo",
     "Google Gemma": "Gemma",
     "ByteDance":    "Doubao",
-    "Amazon":       "Nova",
+    "Amazon":       "Nova / Ergo",
     "Cohere":       "Command",
     "Ai2":          "OLMo / Molmo",
     "StepFun":      "Step",
