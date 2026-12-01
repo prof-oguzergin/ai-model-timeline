@@ -62,6 +62,7 @@ data = [
     ("Gemini 4 Argon", "Google", "2026-09-30", True),
     ("Gemini 4 Carbon", "Google", "2026-10-28", False),
     ("Gemini 4 Hydrogen", "Google", "2026-11-12", False),
+    ("Gemini 4 Neon", "Google", "2026-11-18", False),
 
     # Anthropic
     ("Claude 1", "Anthropic", "2023-03-14", True),
@@ -354,6 +355,7 @@ short_labels = {
     "Gemini 4 Argon":       "4 Argon",
     "Gemini 4 Carbon":      "4 Carbon",
     "Gemini 4 Hydrogen":    "4 Hydrogen",
+    "Gemini 4 Neon":        "4 Neon",
     # Anthropic Claude
     "Claude 1":             "1",
     "Claude 2":             "2",
@@ -846,6 +848,7 @@ company_overrides = {
     ("Anthropic", "Fable 5.1"): (0, -55),
     ("Anthropic", "Fable 5.2"): (0, -55),
     ("Google", "4 Hydrogen"): (0, 55),
+    ("Google", "4 Neon"): (70, -55),
     ("OpenAI", "6.2 Sol"): (105, 55),
     ("OpenAI", "6.2 Astra"): (40, 121),
     ("Anthropic", "Mythos Preview"): (-80, -121),
