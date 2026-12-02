@@ -674,8 +674,8 @@ flag_images = {
 }
 
 company_order = ["OpenAI", "Google", "Anthropic", "xAI", "Microsoft MAI", "Meta Muse", "Amazon", "ByteDance", "Cohere",
-                 "Meta", "Microsoft", "Google Gemma", "Ai2", "Mistral", "NVIDIA",
-                 "Qwen", "DeepSeek", "Z.ai", "Kimi", "MiniMax", "Xiaomi", "StepFun", "Tencent", "Amazon Ergo"]
+                 "Meta", "Microsoft", "Google Gemma", "Ai2", "NVIDIA", "Amazon Ergo",
+                 "Mistral", "Qwen", "DeepSeek", "Z.ai", "Kimi", "MiniMax", "Xiaomi", "StepFun", "Tencent"]
 
 # Vertical spacing: each company gets 3.0 units
 y_positions = {c: (len(company_order) - 1 - i) * 3.0 for i, c in enumerate(company_order)}
