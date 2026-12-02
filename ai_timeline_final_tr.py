@@ -259,7 +259,6 @@ data = [
     ("Amazon Nova Pro", "Amazon", "2024-12-03", True),
     ("Amazon Nova Premier", "Amazon", "2025-04-30", True),
     ("Amazon Nova 2 Pro", "Amazon", "2025-12-02", True),
-    ("Amazon Ergo", "Amazon", "2026-12-01", True),  # acik agirlikli
 
     # Cohere (Command) - Closed Source
     ("Command R", "Cohere", "2024-03-11", True),
@@ -284,6 +283,9 @@ data = [
 
     # Tencent Hunyuan (agirliklar sozu verildi)
     ("Hy4", "Tencent", "2026-11-04", True),
+
+    # Amazon Ergo (acik agirlikli; Nova satiri kapali grupta kaldi)
+    ("Amazon Ergo", "Amazon Ergo", "2026-12-01", True),
 ]
 
 df = pd.DataFrame(data, columns=["Model", "Company", "Date", "Milestone"])
@@ -574,11 +576,12 @@ series_name = {
     "Xiaomi":       "MiMo",
     "Google Gemma": "Gemma",
     "ByteDance":    "Doubao",
-    "Amazon":       "Nova / Ergo",
+    "Amazon":       "Nova",
     "Cohere":       "Command",
     "Ai2":          "OLMo / Molmo",
     "StepFun":      "Step",
     "Tencent":      "Hunyuan",
+    "Amazon Ergo":  "Ergo",
 }
 
 colors = {
@@ -605,6 +608,7 @@ colors = {
     "Ai2":          "#F0529C",
     "StepFun":      "#00BFA5",
     "Tencent":      "#22b8cf",
+    "Amazon Ergo":  "#FF9900",
 }
 
 company_name = {
@@ -631,6 +635,7 @@ company_name = {
     "Ai2":          "Ai2",
     "StepFun":      "StepFun",
     "Tencent":      "Tencent",
+    "Amazon Ergo":  "Amazon / AWS",
 }
 
 country_text = {
@@ -657,6 +662,7 @@ country_text = {
     "Ai2":          "ABD",
     "StepFun":      "Çin",
     "Tencent":      "Çin",
+    "Amazon Ergo":  "ABD",
 }
 
 # Flag image files
@@ -669,14 +675,14 @@ flag_images = {
 
 company_order = ["OpenAI", "Google", "Anthropic", "xAI", "Microsoft MAI", "Meta Muse", "Amazon", "ByteDance", "Cohere",
                  "Meta", "Microsoft", "Google Gemma", "Ai2", "Mistral", "NVIDIA",
-                 "Qwen", "DeepSeek", "Z.ai", "Kimi", "MiniMax", "Xiaomi", "StepFun", "Tencent"]
+                 "Qwen", "DeepSeek", "Z.ai", "Kimi", "MiniMax", "Xiaomi", "StepFun", "Tencent", "Amazon Ergo"]
 
 # Vertical spacing: each company gets 3.0 units
 y_positions = {c: (len(company_order) - 1 - i) * 3.0 for i, c in enumerate(company_order)}
 
 # Dark theme
 plt.style.use("dark_background")
-fig, ax = plt.subplots(figsize=(60, 61.5))
+fig, ax = plt.subplots(figsize=(60, 64.2))
 fig.patch.set_facecolor("#0d1117")
 ax.set_facecolor("#0d1117")
 
