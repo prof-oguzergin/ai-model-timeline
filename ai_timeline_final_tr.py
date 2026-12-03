@@ -232,6 +232,7 @@ data = [
     ("MiniMax-M2.7", "MiniMax", "2026-03-18", False),
     ("MiniMax-M3", "MiniMax", "2026-06-01", True),
     ("MiniMax-M3.1 Flash", "MiniMax", "2026-10-19", False),
+    ("MiniMax-M4", "MiniMax", "2026-12-03", True),  # agirliklar sozu verildi, 4 Ara 2026 itibariyla yayimlanmadi
 
     # Google Gemma (Open Source / Open Weight)
     ("Gemma 1", "Google Gemma", "2024-02-21", True),
@@ -503,6 +504,7 @@ short_labels = {
     "MiniMax-M2.7":     "M2.7",
     "MiniMax-M3":       "M3",
     "MiniMax-M3.1 Flash": "M3.1 Flash",
+    "MiniMax-M4":       "M4",
 
     # Google Gemma
     "Gemma 1":          "1",
@@ -695,7 +697,7 @@ y_max = y_positions[company_order[0]] + 2.8
 
 # Shading starts at the first model date, extends to match x-axis limit (Jun 2026)
 shade_left = mdates.date2num(df["Date"].min() - pd.Timedelta(days=15))
-shade_right = mdates.date2num(df["Date"].max() + pd.Timedelta(days=60))
+shade_right = mdates.date2num(df["Date"].max() + pd.Timedelta(days=58))
 shade_width = shade_right - shade_left
 
 # Closed source: warm red/purple tint
@@ -1101,7 +1103,7 @@ _TR_AY_KISA = {1:'Oca', 2:'Şub', 3:'Mar', 4:'Nis', 5:'May', 6:'Haz',
 ax.xaxis.set_major_formatter(plt.FuncFormatter(
     lambda x, pos: f"{_TR_AY_KISA[mdates.num2date(x).month]} {mdates.num2date(x).year}"
 ))
-ax.set_xlim(mdates.date2num(pd.Timestamp("2022-11-01")), mdates.date2num(df["Date"].max() + pd.Timedelta(days=60)))
+ax.set_xlim(mdates.date2num(pd.Timestamp("2022-11-01")), mdates.date2num(df["Date"].max() + pd.Timedelta(days=58)))
 plt.xticks(rotation=45, fontsize=22, color="#8b949e")
 
 # Grid
