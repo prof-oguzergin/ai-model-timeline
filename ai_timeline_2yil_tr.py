@@ -126,6 +126,7 @@ data = [
     ("Muse Wonder", "Meta Muse", "2026-10-12", True),
     ("Muse Wonder Full", "Meta Muse", "2026-10-12", False),
     ("Muse Ember 1.0", "Meta Muse", "2026-11-09", False),
+    ("Muse Ember 1.1", "Meta Muse", "2026-12-08", False),
 
     # NVIDIA Nemotron (acik agirlikli)
     ("Nemotron Nano 9B V2", "NVIDIA", "2025-08-18", True),
@@ -340,6 +341,7 @@ short_labels = {
     "Step 5":           "5",
     "Hy4":              "Hy4",
     "Muse Ember 1.0":   "Ember 1.0",
+    "Muse Ember 1.1":   "Ember 1.1",
     "Qwen4-Max":        "4-Max",
     # Google Gemini
     "Gemini 1.0 Pro":       "1.0 Pro",
@@ -699,7 +701,7 @@ y_max = y_positions[company_order[0]] + 2.8
 
 # Shading starts at the first model date, extends to match x-axis limit (Jun 2026)
 shade_left = mdates.date2num(df["Date"].min() - pd.Timedelta(days=15))
-shade_right = mdates.date2num(df["Date"].max() + pd.Timedelta(days=58))
+shade_right = mdates.date2num(df["Date"].max() + pd.Timedelta(days=53))
 shade_width = shade_right - shade_left
 
 # Closed source: warm red/purple tint
@@ -818,6 +820,7 @@ company_overrides = {
     ("Anthropic", "Sonnet 5.5"): (0, -55),
     ("Meta Muse", "Wonder"): (0, 55),
     ("Meta Muse", "Wonder Full"): (0, -55),
+    ("Meta Muse", "Ember 1.1"): (0, 55),
     ("Anthropic", "Haiku 5.5"): (0, 55),
     # Google satiri alt/ust donusumlu (3.5 alt, 3.6 ust, 3.7 alt, 3.8 ust)
     ("Google", "4 Argon"):  (0, -55),
@@ -1106,7 +1109,7 @@ _TR_AY_KISA = {1:'Oca', 2:'Şub', 3:'Mar', 4:'Nis', 5:'May', 6:'Haz',
 ax.xaxis.set_major_formatter(plt.FuncFormatter(
     lambda x, pos: f"{_TR_AY_KISA[mdates.num2date(x).month]} {mdates.num2date(x).year}"
 ))
-ax.set_xlim(mdates.date2num(df["Date"].min() - pd.Timedelta(days=20)), mdates.date2num(df["Date"].max() + pd.Timedelta(days=58)))
+ax.set_xlim(mdates.date2num(df["Date"].min() - pd.Timedelta(days=20)), mdates.date2num(df["Date"].max() + pd.Timedelta(days=53)))
 plt.xticks(rotation=45, fontsize=22, color="#8b949e")
 
 # Grid
