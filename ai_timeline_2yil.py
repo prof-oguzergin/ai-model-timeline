@@ -42,6 +42,7 @@ data = [
     ("GPT-6.1 Terra", "OpenAI", "2026-10-26", False),
     ("GPT-6.2 Astra", "OpenAI", "2026-11-17", True),
     ("GPT-6.2 Sol", "OpenAI", "2026-11-17", False),
+    ("GPT-6.3 Astra", "OpenAI", "2026-12-11", True),
 
     # Google
     ("Gemini 1.0 Pro", "Google", "2023-12-06", True),
@@ -332,6 +333,7 @@ short_labels = {
     "GPT-6.1 Terra":    "6.1 Terra",
     "GPT-6.2 Astra":    "6.2 Astra",
     "GPT-6.2 Sol":      "6.2 Sol",
+    "GPT-6.3 Astra":    "6.3 Astra",
     "MiMo-V2-Flash":    "V2-Flash",
     "MiMo-V2-Pro":      "V2-Pro",
     "MiMo-V2.5-Pro":    "V2.5-Pro",
@@ -701,7 +703,7 @@ y_max = y_positions[company_order[0]] + 2.8
 
 # Shading starts at the first model date, extends to match x-axis limit (Jun 2026)
 shade_left = mdates.date2num(df["Date"].min() - pd.Timedelta(days=15))
-shade_right = mdates.date2num(df["Date"].max() + pd.Timedelta(days=53))
+shade_right = mdates.date2num(df["Date"].max() + pd.Timedelta(days=50))
 shade_width = shade_right - shade_left
 
 # Closed source: warm red/purple tint
@@ -812,7 +814,7 @@ company_overrides = {
     ("DeepSeek", "R1"):     (0, -55),
     ("OpenAI", "5.4"):      (0, 55),
     ("OpenAI", "5.5"):      (0, 55),
-    ("OpenAI", "6 Sol"):    (0, -55),
+    ("OpenAI", "6 Sol"): (0, -55),
     # Eylul sonu her satirda 4 haftada 3 model. Taraf burada, gerekirse yatay
     # kaydirmayi cozucu en kucuk adimla verir (iki yillik surumde dik kalir).
     ("OpenAI", "6.1 Sol"):  (0, 55),
@@ -867,6 +869,9 @@ company_overrides = {
     ("Google", "4 Neon"): (0, -55),
     ("OpenAI", "6.2 Sol"): (0, 55),
     ("OpenAI", "6.2 Astra"): (0, 121),
+    ("OpenAI", "6.3 Astra"): (0, -55),
+    ("OpenAI", "6.1 Terra"): (0, -55),
+    ("OpenAI", "6 Luna"): (0, -55),
     ("Anthropic", "Mythos Preview"): (0, -121),
     # Mistral - all labels equal distance from line (no multi-level stacking)
     ("Mistral", "Medium 3"): (0, -55),
@@ -1104,7 +1109,7 @@ for y_pos, company in labels_y:
 ax.xaxis.set_major_locator(mdates.MonthLocator(interval=2))
 ax.xaxis.set_minor_locator(mdates.MonthLocator())
 ax.xaxis.set_major_formatter(mdates.DateFormatter("%b %Y"))
-ax.set_xlim(mdates.date2num(df["Date"].min() - pd.Timedelta(days=20)), mdates.date2num(df["Date"].max() + pd.Timedelta(days=53)))
+ax.set_xlim(mdates.date2num(df["Date"].min() - pd.Timedelta(days=20)), mdates.date2num(df["Date"].max() + pd.Timedelta(days=50)))
 plt.xticks(rotation=45, fontsize=22, color="#8b949e")
 
 # Grid
