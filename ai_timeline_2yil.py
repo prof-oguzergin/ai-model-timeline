@@ -64,6 +64,8 @@ data = [
     ("Gemini 4 Carbon", "Google", "2026-10-28", False),
     ("Gemini 4 Hydrogen", "Google", "2026-11-12", False),
     ("Gemini 4 Neon", "Google", "2026-11-18", False),
+    ("Gemini Titanium", "Google", "2026-12-16", False),
+    ("Gemini 4 Helium", "Google", "2026-12-18", False),
 
     # Anthropic
     ("Claude 1", "Anthropic", "2023-03-14", True),
@@ -168,6 +170,8 @@ data = [
     ("Mistral Large 3", "Mistral", "2025-12-02", True),
     ("Devstral 2", "Mistral", "2025-12-09", False),
     ("Mistral Large 4", "Mistral", "2026-10-06", True),
+    ("Mistral 5 Flash", "Mistral", "2026-12-17", True),
+    ("Mistral 5 Nano", "Mistral", "2026-12-17", False),
     ("Mistral Small 4", "Mistral", "2026-03-16", False),
     ("Leanstral", "Mistral", "2026-03-16", False),
     ("Mistral Medium 3.5", "Mistral", "2026-04-29", False),
@@ -366,6 +370,10 @@ short_labels = {
     "Gemini 4 Carbon":      "4 Carbon",
     "Gemini 4 Hydrogen":    "4 Hydrogen",
     "Gemini 4 Neon":        "4 Neon",
+    "Gemini Titanium":      "Titanium",
+    "Gemini 4 Helium":      "4 Helium",
+    "Mistral 5 Flash":      "5 Flash",
+    "Mistral 5 Nano":       "5 Nano",
     # Anthropic Claude
     "Claude 1":             "1",
     "Claude 2":             "2",
@@ -703,7 +711,7 @@ y_max = y_positions[company_order[0]] + 2.8
 
 # Shading starts at the first model date, extends to match x-axis limit (Jun 2026)
 shade_left = mdates.date2num(df["Date"].min() - pd.Timedelta(days=15))
-shade_right = mdates.date2num(df["Date"].max() + pd.Timedelta(days=50))
+shade_right = mdates.date2num(df["Date"].max() + pd.Timedelta(days=44))
 shade_width = shade_right - shade_left
 
 # Closed source: warm red/purple tint
@@ -867,6 +875,10 @@ company_overrides = {
     ("Anthropic", "Fable 5.2"): (0, -55),
     ("Google", "4 Hydrogen"): (0, 55),
     ("Google", "4 Neon"): (0, -55),
+    ("Google", "Titanium"): (0, 55),
+    ("Google", "4 Helium"): (0, -55),
+    ("Mistral", "5 Flash"): (0, 55),
+    ("Mistral", "5 Nano"): (0, -55),
     ("OpenAI", "6.2 Sol"): (0, 55),
     ("OpenAI", "6.2 Astra"): (0, 121),
     ("OpenAI", "6.3 Astra"): (0, -55),
@@ -1109,7 +1121,7 @@ for y_pos, company in labels_y:
 ax.xaxis.set_major_locator(mdates.MonthLocator(interval=2))
 ax.xaxis.set_minor_locator(mdates.MonthLocator())
 ax.xaxis.set_major_formatter(mdates.DateFormatter("%b %Y"))
-ax.set_xlim(mdates.date2num(df["Date"].min() - pd.Timedelta(days=20)), mdates.date2num(df["Date"].max() + pd.Timedelta(days=50)))
+ax.set_xlim(mdates.date2num(df["Date"].min() - pd.Timedelta(days=20)), mdates.date2num(df["Date"].max() + pd.Timedelta(days=44)))
 plt.xticks(rotation=45, fontsize=22, color="#8b949e")
 
 # Grid
