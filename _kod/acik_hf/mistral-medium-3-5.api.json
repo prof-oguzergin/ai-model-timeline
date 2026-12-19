@@ -1,0 +1,1 @@
+{"id": "mistralai/Mistral-Medium-3.5-128B", "createdAt": "2026-03-31T09:50:20.000Z", "license": "other", "license_name": null, "license_link": null, "safetensors": {"parameters": {"BF16": 5901622016, "F8_E4M3": 121802588160}, "total": 127704210176, "totalFileSize": 133606420211}}

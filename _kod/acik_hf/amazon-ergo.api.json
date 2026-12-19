@@ -1,0 +1,1 @@
+{"id": "Amazon-FMR/Ergo", "createdAt": "2026-11-23T19:59:25.000Z", "license": "other", "license_name": "amazon-ergo-open-weight-license", "license_link": "https://huggingface.co/Amazon-FMR/Ergo/blob/main/LICENSE.md", "safetensors": {"parameters": {"F32": 2283306752, "BF16": 20935868416, "U8": 1082331758592}, "total": 1105550933760, "totalFileSize": 626061969131}}

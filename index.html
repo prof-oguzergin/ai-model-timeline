@@ -357,6 +357,45 @@
     border-radius: 8px; font-size: 0.88rem; color: #5d4037;
     text-align: center;
   }
+  .open-ctrl {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 10px; margin: 0 0 12px; font-size: 0.9rem; color: var(--text);
+  }
+  .open-ctrl label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+  .open-ctrl #open-count { color: var(--muted); }
+  .open-wrap {
+    width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch;
+    border: 1px solid #30363d; border-radius: 10px; background: #0d1117;
+  }
+  .open-table {
+    width: 100%; min-width: 1080px; border-collapse: collapse;
+    font-size: 0.88rem; color: #c9d1d9; font-variant-numeric: tabular-nums;
+  }
+  .open-table th {
+    position: sticky; top: 0; background: #161b22; color: #e6edf3;
+    font-weight: 700; font-size: 0.8rem; text-align: right; padding: 10px 10px;
+    border-bottom: 1px solid #30363d; cursor: pointer; user-select: none; white-space: nowrap;
+  }
+  .open-table th.l, .open-table td.l { text-align: left; }
+  .open-table th:hover { color: #fbbf24; }
+  .open-table th.on { color: #fbbf24; }
+  .open-table td {
+    padding: 7px 10px; border-bottom: 1px solid #21262d; text-align: right; white-space: nowrap;
+  }
+  .open-table tbody tr:hover { background: #161b22; }
+  .open-table td.m { font-weight: 600; color: #f0f6fc; position: sticky; left: 0; background: #0d1117; }
+  .open-table th.m { position: sticky; left: 0; z-index: 2; }
+  .open-table tbody tr:hover td.m { background: #161b22; }
+  .open-table .sir { color: #8b949e; }
+  .open-table .yok { color: #6e7681; }
+  .open-table .tag {
+    display: inline-block; margin-left: 6px; padding: 1px 5px; border-radius: 4px;
+    font-size: 0.68rem; font-weight: 700; color: #0d1117; background: #8b949e; vertical-align: 1px;
+  }
+  .open-table td.ii { font-weight: 700; color: #fbbf24; }
+  .open-table td.ii51 { color: #d1d5db; }
+  .open-table td.fit { color: #3fb950; }
+  .open-note { margin: 12px 4px 0; font-size: 0.82rem; color: var(--muted); line-height: 1.55; }
   .desc {
     margin-bottom: 16px; padding: 14px 18px;
     background: #f0f4ff; border-left: 4px solid var(--dark);
@@ -447,6 +486,7 @@
   <button id="cat-imgelo" onclick="setCategory('imgelo')">Görsel Elo</button>
   <button id="cat-videlo" onclick="setCategory('videlo')">Video Elo</button>
   <button id="cat-vending" onclick="setCategory('vending')">Vending-Bench</button>
+  <button id="cat-open" onclick="setCategory('open')">Açık Modeller</button>
 </div>
 
 <main>
@@ -592,6 +632,27 @@
       </div>
     </div>
   </div>
+  <div id="pane-open" class="pane">
+    <h2 class="section-title"><span class="num">10</span><span id="sectitle-open"></span></h2>
+    <p id="desc-open" class="desc"></p>
+    <div class="timeline-container">
+      <div class="open-ctrl">
+        <label><input type="checkbox" id="open-fit" onchange="openSetFit(this.checked)"> <span id="open-fit-l"></span></label>
+        <span id="open-count"></span>
+      </div>
+      <div class="open-wrap">
+        <table class="open-table" id="open-table">
+          <thead><tr id="open-head"></tr></thead>
+          <tbody id="open-body"></tbody>
+        </table>
+      </div>
+      <p id="open-note" class="open-note"></p>
+      <div class="download-bar">
+        <a href="https://artificialanalysis.ai/leaderboards/models" target="_blank">Kaynak: Artificial Analysis</a>
+        <a href="https://huggingface.co/models" target="_blank">Hugging Face</a>
+      </div>
+    </div>
+  </div>
 </main>
 
 <footer>
@@ -600,7 +661,7 @@
 </footer>
 
 <script>
-  const ASSET_V = "20261219a";
+  const ASSET_V = "20261219b";
   // Karsilastirma tablosu artik sayfaya gomulu (shadow DOM); iframe/fitCmp yok.
   const labels = {
     tr: {
@@ -634,6 +695,14 @@
       desc_imgelo: "<strong>Görsel üretme modellerinin başarımı tek sayıyla.</strong> Artificial Analysis Arena'da insanlar iki görseli körlemesine karşılaştırıyor; sonuçtan satrançtaki gibi Elo puanı çıkıyor. Gri noktalar ölçülen 108 modeli, sarı merdiven o güne kadarki en iyiyi gösteriyor: Haziran 2024'te 832 olan zirve bugün GPT Image 2.6 Sunburst ile 1259. Artificial Analysis arenayı <strong>AA-Image-T2I v2.1</strong> ölçeğine taşıdı ve bütün modelleri yeniden puanladı; eski ölçekteki 158 modellik çizelgemiz donduruldu, iki ölçeğin sayıları karşılaştırılamaz. Dondurulan çizelgenin bağlantısı aşağıda. Sayılar 10 Kasım 2026 görüntüsü.",
       desc_videlo: "<strong>Video üretme modellerinin başarımı tek sayıyla.</strong> Aynı körlemesine oylama yöntemi, metinden video üreten 33 model için. Ocak 2026'da 965 olan zirve, Ağustos 2026'da Alibaba'nın Wan 3.0'ı ile 1175'e çıktı. Artificial Analysis video arenasını <strong>AA-Video-T2V v2.1</strong> ölçeğine taşıdı: eski listedeki 92 modelin çoğu yeni tabloda yok, kalanların puanı da 100-250 aşağı kaydı. Eski ölçekteki çizelge donduruldu, bağlantısı aşağıda. Sayılar 10 Kasım 2026 görüntüsü.",
       cat_vending: "Vending-Bench",
+      cat_open: "Açık Modeller",
+      desc_open: "<strong>Açık ağırlıklı modeller: boyut, bellek ve başarım.</strong> Ağırlıkları indirilip kendi donanımınızda çalıştırılabilen {n} model: Artificial Analysis Zekâ Endeksi'nde puanı olan, son 18 ayda çıkmış açık modeller, her birinin en iyi akıl yürütme ayarı tek satırda. Bellek sütunları yalnız ağırlıkların kapladığı yer: <strong>BF16 = parametre × 2 bayt</strong>, <strong>4 bit ≈ parametre × 0,55 bayt</strong> (0,5 bayt + %10 ek yük). Bağlam önbelleği (KV) ve çalışma ek yükü dahil değil; gerçek ihtiyaç daha yüksek. Endeks iki sürümde veriliyor: <strong>v5.0.2</strong> (17 Aralık 2026 görüntüsü, {n502} model) ve <strong>v5.1</strong> (19 Aralık 2026, {n51} model). Artificial Analysis bu hafta v5.1'e geçti ve şimdilik az sayıda açık modeli yeniden ölçtü; iki sürümün sayıları birbiriyle, Zekâ Endeksi bölümündeki v4.3 sayılarıyla da karşılaştırılamaz. Sütun başlığına tıklayınca tablo sıralanır.",
+      open_cols: ["Model", "Şirket", "Çıkış", "Toplam param.", "Etkin param.", "BF16 bellek", "4 bit bellek", "AA v5.0.2", "AA v5.1", "Bağlam", "Lisans"],
+      open_dense: "yoğun",
+      open_fit: "Yalnız tek ekran kartına sığanlar (4 bit ≤ 24 GB)",
+      open_count: "{k} / {n} model",
+      open_mixed: "karışık",
+      open_note: "<strong>Notlar.</strong> Toplam parametre depodaki bütün ağırlıkları sayar (gömme katmanları ve görsel kodlayıcı dahil); bu yüzden bazı modellerde addaki sayıdan büyüktür (K2 Horizon 7B: 9,0B). DeepSeek V4.1 Flash'ta 196B'lik Engram bellek tablosu, Qwen4 35B A3B ve Qwen3.8-Flash-Next'te n-gram gömme tablosu toplama dahil, MTP katmanları hariç. Etkin parametre, uzman karışımı (MoE) modellerde her belirteçte (token) çalışan kısımdır; DeepSeek V4.1 Flash için ön doldurma ve çözme aşamalarında 8B ve 16B. Model adının yanındaki FP8, MXFP8, MXFP4 etiketi ağırlıkların depoda o biçimde yayımlandığını gösterir; indirilen dosya BF16 sütunundan küçüktür (gpt-oss-120b MXFP4 ile 4 bit sütununa yakın). \"karışık\" etiketi birden çok düşük duyarlıklı biçimin bir arada kullanıldığını gösterir. Parametre ve lisans model kartından ya da Hugging Face kaydından; tarih, bağlam uzunluğu ve endeks Artificial Analysis'ten. Bulunamayan değer \"-\" ile gösterilir. Satır satır kaynak listesi depoda: _kod/acik_modeller_kaynak.json.",
       cat_video: "Video Üretme",
       dl_main: "Yüksek Çözünürlük (PNG)",
       dl_linkedin: "LinkedIn Biçimi",
@@ -706,6 +775,14 @@
       desc_imgelo: "<strong>Image generation capability as a single number.</strong> In the Artificial Analysis Arena people compare two images blind; the results yield a chess-style Elo rating. Grey dots are the 108 measured models; the yellow staircase is the best at each point in time: from 832 in June 2024 to GPT Image 2.6 Sunburst at 1259 today. Artificial Analysis moved the arena to the <strong>AA-Image-T2I v2.1</strong> scale and rescored every model, so our earlier 158-model chart is frozen and the two scales cannot be compared. The frozen chart is linked below. Figures are a snapshot of 10 November 2026.",
       desc_videlo: "<strong>Video generation capability as a single number.</strong> The same blind-vote method for 33 text-to-video models. The best score rose from 965 in January 2026 to 1175 with Alibaba's Wan 3.0 in August 2026. Artificial Analysis moved the video arena to the <strong>AA-Video-T2V v2.1</strong> scale: most of the 92 models on the old board are gone, and those that remain dropped by 100-250 points. The old-scale chart is frozen and linked below. Figures are a snapshot of 10 November 2026.",
       cat_vending: "Vending-Bench",
+      cat_open: "Open Models",
+      desc_open: "<strong>Open-weights models: size, memory and capability.</strong> {n} models whose weights you can download and run on your own hardware: open models released in the last 18 months that have an Artificial Analysis Intelligence Index score, one row per model at its best reasoning setting. Memory columns cover the weights only: <strong>BF16 = parameters × 2 bytes</strong>, <strong>4-bit ≈ parameters × 0.55 bytes</strong> (0.5 bytes + 10% overhead). KV cache and runtime overhead are not included, so real requirements are higher. The index is shown in two versions: <strong>v5.0.2</strong> (snapshot of 17 December 2026, {n502} models) and <strong>v5.1</strong> (19 December 2026, {n51} models). Artificial Analysis moved to v5.1 this week and has so far re-measured only a few open models; the two versions cannot be compared with each other, nor with the v4.3 figures in the Intelligence Index section. Click a column header to sort.",
+      open_cols: ["Model", "Company", "Release", "Total params", "Active params", "BF16 memory", "4-bit memory", "AA v5.0.2", "AA v5.1", "Context", "License"],
+      open_dense: "dense",
+      open_fit: "Only models that fit one graphics card (4-bit ≤ 24 GB)",
+      open_count: "{k} / {n} models",
+      open_mixed: "mixed",
+      open_note: "<strong>Notes.</strong> Total parameters count every stored weight (embedding layers and vision encoder included), so some models exceed the number in their name (K2 Horizon 7B: 9.0B). DeepSeek V4.1 Flash includes its 196B Engram memory table, Qwen4 35B A3B and Qwen3.8-Flash-Next include their n-gram embedding tables; MTP layers are excluded. Active parameters are the part of a mixture-of-experts (MoE) model that runs for each token; for DeepSeek V4.1 Flash, 8B in prefill and 16B in decode. An FP8, MXFP8 or MXFP4 tag next to a name means the weights are published in that format, so the download is smaller than the BF16 column (gpt-oss-120b in MXFP4 is close to the 4-bit column). A \"mixed\" tag means several low-precision formats are combined. Parameters and licenses come from the model card or the Hugging Face record; release date, context length and index from Artificial Analysis. Missing values are shown as \"-\". A row-by-row source list is in the repository: _kod/acik_modeller_kaynak.json.",
       cat_video: "Video Generation",
       dl_main: "High Resolution (PNG)",
       dl_linkedin: "LinkedIn Format",
@@ -801,6 +878,7 @@
     document.getElementById("cat-imgelo").textContent = L.cat_imgelo;
     document.getElementById("cat-videlo").textContent = L.cat_videlo;
     document.getElementById("cat-vending").textContent = L.cat_vending;
+    document.getElementById("cat-open").textContent = L.cat_open;
 
     // Section titles
     document.getElementById("sectitle-llm").textContent = L.cat_llm;
@@ -815,6 +893,8 @@
     document.getElementById("sectitle-videlo").textContent = L.cat_videlo;
     document.getElementById("desc-videlo").innerHTML = L.desc_videlo;
     document.getElementById("sectitle-vending").textContent = L.cat_vending;
+    document.getElementById("sectitle-open").textContent = L.cat_open;
+    if (window._openRender) window._openRender();
 
     // Descriptions
     document.getElementById("desc-image").innerHTML = L.desc_image;
@@ -913,6 +993,103 @@
     setActiveTab(cat);
     if (history.replaceState) history.replaceState(null, "", "#" + cat);
   }
+
+  // ==========================================================================
+  // ACIK AGIRLIKLI MODELLER TABLOSU (bolum 10)
+  // Veri: _kod/acik_tablo_uret.py --yaz uretir; elle duzenleme.
+  // Alanlar: ad, sirket, tarih, toplam(B), etkin(B|"8/16"|null=yogun), bf16 GB, 4bit GB,
+  //          AA v5.0.2, AA v5.1, baglam (belirtec), lisans, yayim bicimi, dipnot
+  // ==========================================================================
+  /*ACIK_VERI_BAS*/var openData = [["Kimi K3.1 Pro","Moonshot","2026-10-23",2800,104,5600,1540.0,46.6,43.1,1000000,"Kimi K3.1 Pro (özel)","MXFP4",null],["DeepSeek V4.1 Flash","DeepSeek","2026-12-14",748,"8/16",1496,411.4,40.6,37.7,1000000,"MIT","FP8","engram"],["Mistral 5 Flash","Mistral","2026-12-17",422.1,24.1,844.2,232.2,40.4,36.7,1000000,"Mistral Ecosystem (özel)",null,null],["Amazon Ergo","Amazon","2026-12-01",1100,55,2200,605.0,38.0,34.8,1000000,"Amazon Ergo (özel)","MXFP4",null],["Mistral 5 Nano","Mistral","2026-12-17",95.2,6.7,190.4,52.4,35.6,33.3,1000000,"Mistral Ecosystem (özel)","MXFP4",null],["Tencent Hy4","Tencent","2026-11-03",774.4,49,1548.8,425.9,34.6,32.2,1048576,"Tencent Hy (özel)",null,null],["Ling 3.2 Flash","InclusionAI","2026-12-05",560,25,1120,308.0,32.7,29.5,1048576,"MIT","FP8",null],["ERNIE 5.5 Flash","Baidu","2026-11-23",280,14,560,154.0,31.3,28.9,1024000,"Apache 2.0","FP8",null],["Inkling 2 Small","Thinking Machines","2026-11-05",594,17,1188,326.7,30.7,27.8,1024000,"Apache 2.0","karisik",null],["MiMo-V2.6-Pro","Xiaomi","2026-09-21",1020,42,2040,561.0,29.9,27.4,1000000,"MIT","FP8",null],["MiniMax-M3.1-Flash","MiniMax","2026-10-19",428,23,856,235.4,29.1,null,1000000,"MiniMax Community","MXFP8",null],["Qwen3.8-Flash-Next","Alibaba","2026-08-26",176,6,352,96.8,28.5,null,256000,"Qwen Community 1.0",null,"ngram"],["GLM-5.3-Flash","Z.ai","2026-08-26",320,18,640,176.0,27.7,25.9,1000000,"MIT","FP8",null],["MiMo-V2.6-Flash","Xiaomi","2026-09-21",309,15,618,170.0,26.8,null,1000000,"MIT","FP8",null],["Mistral Large 4","Mistral","2026-10-29",1000,52,2000,550.0,26.1,24.4,1000000,"Mistral Ecosystem (özel)","FP8",null],["Muse Spark Open","Meta","2026-10-15",816,42,1632,448.8,24.9,null,1048576,"Muse Model (özel)",null,null],["Qwen4 35B A3B","Alibaba","2026-12-04",55,3,110,30.3,24.7,23.9,983616,"Apache 2.0",null,"ngram"],["Tencent Hy4 Flash","Tencent","2026-11-16",220,12,440,121.0,24.3,22.3,1048576,"Tencent Hy (özel)",null,null],["Ling-3.2-air","InclusionAI","2026-11-23",124,5.5,248,68.2,23.4,null,1048576,"MIT","FP8",null],["DeepSeek V4 Pro","DeepSeek","2026-08-13",1600,49,3200,880.0,23.1,null,1000000,"MIT","FP8",null],["Nanbeige4.3-33B","Nanbeige","2026-10-25",33.1,null,66.2,18.2,20.4,null,524288,"Apache 2.0",null,null],["Inkling 2 Mini","Thinking Machines","2026-11-20",26.4,3.4,52.8,14.5,20.1,19.0,1024000,"Apache 2.0","karisik",null],["K2 Horizon 375B A23B","IFM","2026-09-03",379.2,23,758.4,208.6,17.8,null,524288,"Apache 2.0",null,null],["Reflection Beam 1.0","Reflection","2026-10-16",501.3,23.4,1002.6,275.7,17.7,15.4,1048576,"Apache 2.0",null,null],["Nanbeige4.3-3B","Nanbeige","2026-12-10",4.17,null,8.3,2.3,14.9,null,524288,"Apache 2.0",null,null],["K2 Horizon 32B","IFM","2026-09-03",34.8,null,69.6,19.1,13.9,null,524288,"Apache 2.0",null,null],["K2 Horizon MoVA 36B A4B","IFM","2026-09-03",37.4,4,74.8,20.6,13.8,null,524288,"Apache 2.0",null,null],["Nemotron 3.5 Super VL","NVIDIA","2026-10-15",120,12,240,66.0,13.6,12.5,1000000,"OpenMDW 1.1",null,null],["Inkling","Thinking Machines","2026-07-15",975,41,1950,536.2,12.5,null,1000000,"Apache 2.0",null,null],["Nemotron 3 Ultra 550B A55B","NVIDIA","2026-06-04",550,55,1100,302.5,11.8,null,262144,"OpenMDW 1.1",null,null],["MiniCPM5-15B-A2.5B","OpenBMB","2026-12-03",15,2.5,30,8.2,10.9,null,524288,"Apache 2.0",null,null],["K2 Horizon 7B","IFM","2026-09-03",9.0,null,18.0,5.0,10.6,null,524288,"Apache 2.0",null,null],["A.X-K2","SK Telecom","2026-08-12",688,33,1376,378.4,9.0,null,262144,"Apache 2.0","FP8",null],["K2 Horizon 3.7B","IFM","2026-09-03",5.1,null,10.2,2.8,8.0,null,524288,"Apache 2.0",null,null],["K-EXAONE 2.0","LG AI Research","2026-08-12",750,37,1500,412.5,7.6,null,262144,"Apache 2.0",null,null],["Muse Glimmer","Meta","2026-08-10",29.6,null,59.2,16.3,6.3,null,131072,"Apache 2.0",null,null],["Command A+","Cohere","2026-05-20",218,25,436,119.9,6.2,5.9,192000,"Apache 2.0",null,null],["LFM3-1.7B","Liquid AI","2026-10-27",1.73,null,3.5,1.0,6.0,null,262144,"LFM Open 1.0",null,null],["Nemotron 3.5 Lightning","NVIDIA","2026-08-11",30,3,60,16.5,5.5,null,1000000,"OpenMDW 1.1",null,null],["Gemma 4 E4B","Google","2026-04-03",8,null,16,4.4,4.8,null,128000,"Apache 2.0",null,null],["Mistral Medium 3.5","Mistral","2026-04-29",128,null,256,70.4,4.6,null,256000,"Değiştirilmiş MIT","FP8",null],["Gemma 4 31B","Google","2026-04-02",30.7,null,61.4,16.9,4.4,null,256000,"Apache 2.0",null,null],["Mistral Small 4","Mistral","2026-03-16",119,6.5,238,65.5,4.3,null,256000,"Apache 2.0","FP8",null],["Gemma 4 26B A4B","Google","2026-04-02",25.2,3.8,50.4,13.9,4.0,null,256000,"Apache 2.0",null,null],["gpt-oss-120b","OpenAI","2025-08-05",117,5.1,234,64.4,3.8,null,131072,"Apache 2.0","MXFP4",null],["North Mini Code","Cohere","2026-06-09",30,3,60,16.5,3.4,3.3,256000,"Apache 2.0",null,null],["Gemma 4 12B","Google","2026-06-03",11.95,null,23.9,6.6,3.4,null,262144,"Apache 2.0",null,null],["K2 Horizon 0.9B","IFM","2026-09-03",1.1,null,2.2,0.6,2.7,null,131072,"Apache 2.0",null,null],["NVIDIA Nemotron 3 Nano 4B","NVIDIA","2026-03-16",3.97,null,7.9,2.2,1.8,null,262000,"NVIDIA Nemotron Open",null,null],["LFM3-VL-2B","Liquid AI","2026-10-27",1.92,null,3.8,1.1,1.7,null,128000,"LFM Open 1.0",null,null],["Muse Glimmer 1.5","Meta","2026-12-18",29.6,null,59.2,16.3,null,31.0,1048576,"Apache 2.0",null,null]];/*ACIK_VERI_SON*/
+  var openSort = { k: 7, d: -1 }, openFit = false;
+  function openNum(x, dec) {
+    var tr = state.lang === "tr";
+    var s = x.toLocaleString(tr ? "tr-TR" : "en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec });
+    return s;
+  }
+  function openPar(p) {
+    if (p == null) return null;
+    if (p >= 1000) return openNum(p / 1000, (p % 1000 === 0) ? 1 : 2).replace(/[.,]?0+$/, "") + "T";
+    return openNum(p, p < 100 ? 2 : 1).replace(/([.,]\d*?)0+$/, "$1").replace(/[.,]$/, "") + "B";
+  }
+  function openGB(g) {
+    if (g == null) return null;
+    return openNum(g, g < 100 ? 1 : 0) + " GB";
+  }
+  function openCtx(t) {
+    if (t == null) return null;
+    if (t % 1048576 === 0) return (t / 1048576) + "M";
+    if (t >= 1000000) return openNum(Math.round(t / 100000) / 10, 1).replace(/[.,]0$/, "") + "M";
+    if (t % 1024 === 0) return (t / 1024) + "K";
+    return Math.round(t / 1000) + "K";
+  }
+  function openKey(r, k) {
+    if (k === 4) { // etkin: yogun modelde toplam, "8/16" icin ilk sayi
+      if (r[4] == null) return r[3];
+      return typeof r[4] === "string" ? parseFloat(r[4]) : r[4];
+    }
+    return r[k];
+  }
+  function openSetFit(v) { openFit = !!v; openRender(); }
+  function openRender() {
+    var L = labels[state.lang];
+    var head = document.getElementById("open-head");
+    var body = document.getElementById("open-body");
+    if (!head || !body || !openData.length) return;
+    var n = openData.length;
+    var n502 = openData.filter(function (r) { return r[7] != null; }).length;
+    var n51 = openData.filter(function (r) { return r[8] != null; }).length;
+    document.getElementById("desc-open").innerHTML = L.desc_open.replace("{n}", n).replace("{n502}", n502).replace("{n51}", n51);
+    document.getElementById("open-note").innerHTML = L.open_note;
+    document.getElementById("open-fit-l").textContent = L.open_fit;
+    var cols = L.open_cols, sinif = ["l m", "l", "l", "", "", "", "", "", "", "", "l"];
+    var hh = "";
+    for (var i = 0; i < cols.length; i++) {
+      var ok = openSort.k === i ? (openSort.d < 0 ? " \u25BC" : " \u25B2") : "";
+      hh += '<th class="' + sinif[i] + (openSort.k === i ? " on" : "") + '" data-k="' + i + '">' + cols[i] + ok + "</th>";
+    }
+    head.innerHTML = hh;
+    var ths = head.querySelectorAll("th");
+    for (var j = 0; j < ths.length; j++) {
+      ths[j].onclick = function () {
+        var k = +this.getAttribute("data-k");
+        if (openSort.k === k) openSort.d = -openSort.d;
+        else { openSort.k = k; openSort.d = (k <= 2 || k === 10) ? 1 : -1; }
+        openRender();
+      };
+    }
+    var rows = openData.filter(function (r) { return !openFit || (r[6] != null && r[6] <= 24); });
+    rows.sort(function (a, b) {
+      var x = openKey(a, openSort.k), y = openKey(b, openSort.k);
+      if (x == null && y == null) return 0;
+      if (x == null) return 1;
+      if (y == null) return -1;
+      if (typeof x === "string") return openSort.d * x.localeCompare(y);
+      return openSort.d * (x - y);
+    });
+    var yok = '<span class="yok">-</span>';
+    var hb = "";
+    rows.forEach(function (r) {
+      var tag = r[11] ? '<span class="tag">' + (r[11] === "karisik" ? L.open_mixed : r[11]) + "</span>" : "";
+      var etk = r[4] == null ? '<span class="sir">' + L.open_dense + "</span>" : (typeof r[4] === "string" ? r[4] + "B" : openPar(r[4]));
+      hb += "<tr>" +
+        '<td class="l m">' + r[0] + tag + "</td>" +
+        '<td class="l sir">' + r[1] + "</td>" +
+        '<td class="l">' + (r[2] || yok) + "</td>" +
+        "<td>" + (openPar(r[3]) || yok) + "</td>" +
+        "<td>" + etk + "</td>" +
+        "<td>" + (openGB(r[5]) || yok) + "</td>" +
+        '<td class="' + (r[6] != null && r[6] <= 24 ? "fit" : "") + '">' + (openGB(r[6]) || yok) + "</td>" +
+        '<td class="ii">' + (r[7] != null ? openNum(r[7], 1) : yok) + "</td>" +
+        '<td class="ii51">' + (r[8] != null ? openNum(r[8], 1) : yok) + "</td>" +
+        "<td>" + (openCtx(r[9]) || yok) + "</td>" +
+        '<td class="l">' + (r[10] ? (state.lang === "tr" ? r[10] : r[10].replace("(özel)", "(custom)").replace("Değiştirilmiş MIT", "Modified MIT")) : yok) + "</td>" +
+        "</tr>";
+    });
+    body.innerHTML = hb;
+    document.getElementById("open-count").textContent = L.open_count.replace("{k}", rows.length).replace("{n}", n);
+  }
+  window._openRender = openRender;
 
   // Initial render
   applyLang();
@@ -1442,7 +1619,7 @@
 
   function gotoHash(){
     var h=(location.hash||"").replace("#","");
-    var cats=["llm","image","video","hardware","compare","vending"];
+    var cats=["llm","image","video","hardware","compare","vending","open"];
     if(cats.indexOf(h)<0) return;
     var go=function(){ var el=document.getElementById("pane-"+h); if(el) el.scrollIntoView(); setActiveTab(h); };
     if(h==="compare"){ ensureCompare().then(function(){ setTimeout(go,80); }); }

@@ -1,0 +1,1 @@
+{"id": "deepseek-ai/DeepSeek-V4-Pro-0813", "createdAt": "2026-08-13T03:05:06.000Z", "license": "mit", "license_name": null, "license_link": null, "safetensors": {"parameters": {"BF16": 2954820352, "I64": 2327040, "F32": 90530058, "F8_E4M3": 23952621568, "I8": 1623497637888}, "total": 1650497936906, "totalFileSize": 892755974486}}

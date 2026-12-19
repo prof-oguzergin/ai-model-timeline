@@ -1,0 +1,1 @@
+{"id": "LGAI-EXAONE/K-EXAONE-2.0-750B-A37B", "createdAt": "2026-07-29T02:52:49.000Z", "license": "apache-2.0", "license_name": null, "license_link": "LICENSE", "safetensors": {"parameters": {"F32": 19456, "BF16": 749357465344}, "total": 749357484800, "totalFileSize": 1498727964094}}

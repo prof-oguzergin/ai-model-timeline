@@ -1,0 +1,1 @@
+{"id": "tencent/Hy4-flash", "createdAt": "2026-11-17T03:44:46.000Z", "license": "other", "license_name": "tencent-hy-license", "license_link": "https://huggingface.co/tencent/Hy4-flash/blob/main/LICENSE", "safetensors": {"parameters": {"BF16": 220241986961, "F32": 8731725, "I32": 483272}, "total": 220251201958, "totalFileSize": 440521238479}}

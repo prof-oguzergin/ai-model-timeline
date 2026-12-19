@@ -1,0 +1,1 @@
+{"id": "reflection/Beam-1.0-501B-A23B", "createdAt": "2026-10-07T19:52:01.000Z", "license": "apache-2.0", "license_name": null, "license_link": null, "safetensors": {"parameters": {"BF16": 501203374528, "F32": 64237824}, "total": 501267612352, "totalFileSize": 1002671980638}}

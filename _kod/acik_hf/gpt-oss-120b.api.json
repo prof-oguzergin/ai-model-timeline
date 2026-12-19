@@ -1,0 +1,1 @@
+{"id": "openai/gpt-oss-120b", "createdAt": "2025-08-04T22:33:06.000Z", "license": "apache-2.0", "license_name": null, "license_link": null, "safetensors": {"parameters": {"BF16": 2167371072, "U8": 114661785600}, "total": 116829156672, "totalFileSize": 65248947695}}

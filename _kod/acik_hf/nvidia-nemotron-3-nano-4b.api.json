@@ -1,0 +1,1 @@
+{"id": "nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16", "createdAt": "2026-03-07T01:23:35.000Z", "license": "other", "license_name": "nvidia-nemotron-open-model-license", "license_link": "https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-nemotron-open-model-license/", "safetensors": {"parameters": {"BF16": 3973556832}, "total": 3973556832, "totalFileSize": 7947142640}}

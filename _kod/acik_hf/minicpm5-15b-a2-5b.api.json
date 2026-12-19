@@ -1,0 +1,1 @@
+{"id": "openbmb/MiniCPM5-15B-A2.5B", "createdAt": "2026-11-18T12:49:58.000Z", "license": "apache-2.0", "license_name": null, "license_link": null, "safetensors": {"parameters": {"BF16": 15002552320, "F32": 4320}, "total": 15002556640, "totalFileSize": 30007961293}}

@@ -1,0 +1,1 @@
+{"id": "inclusionAI/Ling-3.2-flash", "createdAt": "2026-12-07T02:55:30.000Z", "license": "mit", "license_name": null, "license_link": null, "safetensors": {"parameters": {"BF16": 1943173232, "F32": 555456, "F8_E4M3": 570628505600}, "total": 572572234288, "totalFileSize": 574704786841}}

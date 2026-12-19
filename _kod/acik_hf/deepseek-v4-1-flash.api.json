@@ -1,0 +1,1 @@
+{"id": "deepseek-ai/DeepSeek-V4.1-Flash-1214", "createdAt": "2026-12-12T15:40:56.000Z", "license": "mit", "license_name": null, "license_link": null, "safetensors": {"parameters": {"BF16": 1976441856, "F32": 42307282, "F8_E4M3": 204015223296, "I8": 557171343360}, "total": 763205315794, "totalFileSize": 510304183238}}

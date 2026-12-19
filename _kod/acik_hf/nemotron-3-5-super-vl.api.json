@@ -1,0 +1,1 @@
+{"id": "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16", "createdAt": "2026-10-12T15:32:06.000Z", "license": "other", "license_name": "openmdw-1.1", "license_link": "https://openmdw.ai/license/1-1/", "safetensors": {"parameters": {"BF16": 124453374976, "F32": 20998, "I64": 2}, "total": 124453395976, "totalFileSize": 248917981690}}

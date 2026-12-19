@@ -1,0 +1,1 @@
+{"id": "Qwen/Qwen4-35B-A3B", "createdAt": "2026-12-03T02:45:46.000Z", "license": "apache-2.0", "license_name": null, "license_link": null, "safetensors": {"parameters": {"BF16": 56823261808, "I64": 35}, "total": 56823261843, "totalFileSize": 113646872640}}

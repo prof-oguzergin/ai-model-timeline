@@ -1,0 +1,1 @@
+{"id": "MiniMaxAI/MiniMax-M3.1-Flash", "createdAt": "2026-10-17T06:37:50.000Z", "license": "other", "license_name": "minimax-community", "license_link": "LICENSE", "safetensors": {"parameters": {"F32": 46339200, "BF16": 3323222528, "F8_E4M3": 10560208896, "U8": 206561083392}, "total": 220490854016, "totalFileSize": 250127284237}}

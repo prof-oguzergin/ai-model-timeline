@@ -1,0 +1,1 @@
+{"id": "LiquidAI/LFM3-1.7B", "createdAt": "2026-10-23T21:35:42.000Z", "license": "other", "license_name": "lfm1.0", "license_link": "LICENSE", "safetensors": {"parameters": {"BF16": 1728801536}, "total": 1728801536, "totalFileSize": 3457635448}}

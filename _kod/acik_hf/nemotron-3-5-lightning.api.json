@@ -1,0 +1,1 @@
+{"id": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16", "createdAt": "2026-08-01T06:55:21.000Z", "license": "other", "license_name": "openmdw-1.1", "license_link": "https://openmdw.ai/license/1-1/", "safetensors": {"parameters": {"F32": 3072, "BF16": 32913263168}, "total": 31577937344, "totalFileSize": 65827986471}}

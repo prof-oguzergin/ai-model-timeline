@@ -1,0 +1,1 @@
+{"id": "skt/A.X-K2", "createdAt": "2026-07-28T10:33:49.000Z", "license": "apache-2.0", "license_name": null, "license_link": null, "safetensors": {"parameters": {"F32": 15360, "BF16": 2515671296, "F8_E4M3": 689174544384}, "total": 691690231040, "totalFileSize": 694394994930}}

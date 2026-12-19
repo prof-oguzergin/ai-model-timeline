@@ -1,0 +1,1 @@
+{"id": "thinkingmachines/Inkling-2-Small", "createdAt": "2026-11-04T19:51:05.000Z", "license": "apache-2.0", "license_name": null, "license_link": "https://www.apache.org/licenses/LICENSE-2.0", "safetensors": {"parameters": {"F32": 565328, "BF16": 6981765120, "U8": 489223618560, "F8_E4M3": 97844723712}, "total": 594050672720, "totalFileSize": 390056807960}}

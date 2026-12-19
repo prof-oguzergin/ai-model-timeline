@@ -1,0 +1,1 @@
+{"id": "meta-models/Muse-Spark-Open-816B-A42B", "createdAt": "2026-09-15T19:23:19.000Z", "license": "other", "license_name": "muse-model-license", "license_link": "LICENSE.md", "safetensors": {"parameters": {"BF16": 821906490368, "F32": 130039296}, "total": 822036529664, "totalFileSize": 1644333584632}}

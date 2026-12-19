@@ -1,0 +1,1 @@
+{"id": "google/gemma-4-31B-it", "createdAt": "2026-03-11T18:22:36.000Z", "license": "apache-2.0", "license_name": null, "license_link": "https://ai.google.dev/gemma/docs/gemma_4_license", "safetensors": {"parameters": {"BF16": 31273088876}, "total": 31273088876, "totalFileSize": 62546458494}}

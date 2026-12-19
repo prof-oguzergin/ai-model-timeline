@@ -1,0 +1,1 @@
+{"id": "baidu/ERNIE-5.5-Flash-Preview", "createdAt": "2026-11-23T09:00:29.000Z", "license": "apache-2.0", "license_name": null, "license_link": null, "safetensors": {"parameters": {"BF16": 2100706952, "F32": 38864830, "F8_E4M3": 7509377024, "I8": 289910292480}, "total": 299559241286, "totalFileSize": 165915753412}}

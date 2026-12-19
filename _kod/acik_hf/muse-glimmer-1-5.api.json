@@ -1,0 +1,1 @@
+{"id": "meta-models/Muse-Glimmer-1.5-30B", "createdAt": "2026-12-10T21:32:05.000Z", "license": "apache-2.0", "license_name": null, "license_link": null, "safetensors": {"parameters": {"BF16": 29776626688}, "total": 29776626688, "totalFileSize": 59553565388}}

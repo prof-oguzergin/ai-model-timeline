@@ -1,0 +1,1 @@
+{"id": "CohereLabs/command-a-plus-05-2026-bf16", "createdAt": "2026-05-11T12:31:04.000Z", "license": "apache-2.0", "license_name": null, "license_link": null, "safetensors": {"parameters": {"BF16": 218750277872}, "total": 218750277872, "totalFileSize": 437503772341}}

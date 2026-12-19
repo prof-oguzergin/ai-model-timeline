@@ -1,0 +1,1 @@
+{"id": "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16", "createdAt": "2026-06-03T14:50:04.000Z", "license": "other", "license_name": "openmdw-1.1", "license_link": "https://openmdw.ai/license/1-1/", "safetensors": {"parameters": {"BF16": 560524578816, "F32": 25088}, "total": 560524578816, "totalFileSize": 1121060965080}}

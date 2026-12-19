@@ -1,0 +1,1 @@
+{"id": "mistralai/Mistral-Small-4-119B-2603", "createdAt": "2026-01-23T13:14:14.000Z", "license": "apache-2.0", "license_name": null, "license_link": null, "safetensors": {"parameters": {"BF16": 1521452032, "F8_E4M3": 117879865344}, "total": 119401317376, "totalFileSize": 120923133806}}

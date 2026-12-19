@@ -1,0 +1,1 @@
+{"id": "zai-org/GLM-5.3-Flash", "createdAt": "2026-08-25T06:43:14.000Z", "license": "mit", "license_name": null, "license_link": null, "safetensors": {"parameters": {"BF16": 6926096640, "F8_E4M3": 314396639232, "F32": 295518}, "total": 321323031390, "totalFileSize": 328345862285}}

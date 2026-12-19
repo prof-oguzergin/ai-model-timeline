@@ -1,0 +1,1 @@
+{"id": "inclusionAI/Ling-3.2-air", "createdAt": "2026-11-23T03:55:12.000Z", "license": "mit", "license_name": null, "license_link": null, "safetensors": {"parameters": {"BF16": 1311277680, "F32": 165472, "F8_E4M3": 126609211392}, "total": 127920654544, "totalFileSize": 129291959101}}

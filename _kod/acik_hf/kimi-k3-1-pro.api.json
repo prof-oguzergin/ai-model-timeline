@@ -1,0 +1,1 @@
+{"id": "moonshotai/Kimi-K3.1-Pro", "createdAt": "2026-11-02T04:13:51.000Z", "license": "other", "license_name": "kimi-k3.1-pro", "license_link": null, "safetensors": {"parameters": {"F32": 11122432, "BF16": 57358410752, "U8": 2722740830208}, "total": 2780110363392, "totalFileSize": 1561352937446}}

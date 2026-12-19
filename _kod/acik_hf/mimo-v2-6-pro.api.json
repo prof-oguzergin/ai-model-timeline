@@ -1,0 +1,1 @@
+{"id": "XiaomiMiMo/MiMo-V2.6-Pro-RL", "createdAt": "2026-09-21T15:39:33.000Z", "license": "mit", "license_name": null, "license_link": null, "safetensors": {"parameters": {"BF16": 10647286656, "F32": 26496, "F8_E4M3": 13378781184, "U8": 1000190509056}, "total": 1024216603392, "totalFileSize": 566063304938}}

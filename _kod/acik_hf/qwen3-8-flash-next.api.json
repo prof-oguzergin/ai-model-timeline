@@ -1,0 +1,1 @@
+{"id": "Qwen/Qwen3.8-Flash-Next", "createdAt": "2026-08-24T08:24:59.000Z", "license": "other", "license_name": "qwen-community-1.0", "license_link": "LICENSE", "safetensors": {"parameters": {"BF16": 179999981424, "I64": 35}, "total": 179999981459, "totalFileSize": 360000363614}}
