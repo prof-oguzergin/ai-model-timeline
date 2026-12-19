@@ -120,6 +120,7 @@ data = [
     ("Llama 4", "Meta", "2025-04-05", True),
     ("Muse Glimmer", "Meta", "2026-08-10", True),
     ("Muse Spark Open", "Meta", "2026-10-15", True),
+    ("Muse Glimmer 1.5", "Meta", "2026-12-18", True),
 
     # Meta Muse (Closed Source)
     ("Muse Spark", "Meta Muse", "2026-04-08", True),
@@ -425,6 +426,7 @@ short_labels = {
     "Llama 4":          "4",
     "Muse Glimmer":     "Glimmer",
     "Muse Spark Open":  "Spark Open",
+    "Muse Glimmer 1.5": "Glimmer 1.5",
 
     # Microsoft Phi
     "Phi-1":            "1",
