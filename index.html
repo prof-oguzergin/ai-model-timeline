@@ -357,6 +357,18 @@
     border-radius: 8px; font-size: 0.88rem; color: #5d4037;
     text-align: center;
   }
+  .vending-wrap canvas { max-width: 100%; }
+  .i51 { background: #0d1117; border-radius: 10px; padding: 14px 16px; }
+  .i51-r { display: grid; grid-template-columns: 190px 1fr; align-items: center; gap: 10px; padding: 3px 0; }
+  .i51-ad { text-align: right; font-size: .86rem; font-weight: 600; color: #f0f6fc; line-height: 1.2; }
+  .i51-c { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .i51-b { height: 20px; border-radius: 3px; box-sizing: border-box; flex: none; }
+  .i51-b.ac { border: 2px solid #3fb950; }
+  .i51-p { font-weight: 700; color: #ffd166; font-size: .88rem; }
+  .i51-s { color: #8b949e; font-size: .78rem; white-space: nowrap; }
+  .i51-arsiv { margin-top: 20px; border-top: 1px solid var(--border); padding-top: 14px; }
+  .i51-arsiv summary { cursor: pointer; font-weight: 600; }
+  @media (max-width: 640px) { .i51 { padding: 10px 8px; } .i51-r { grid-template-columns: 112px 1fr; gap: 7px; } .i51-ad { font-size: .74rem; } .i51-s { display: none; } }
   .open-ctrl {
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
     gap: 10px; margin: 0 0 12px; font-size: 0.9rem; color: var(--text);
@@ -447,13 +459,13 @@
   </div>
   <div class="hero">
     <div class="hero-copy">
-      <span class="eyebrow" id="hero-eyebrow">Bağımsız ölçümlerle · Kasım 2022 – Ağustos 2026</span>
+      <span class="eyebrow" id="hero-eyebrow">Bağımsız ölçümlerle · Kasım 2022 – Aralık 2026</span>
       <h1 id="title">Yapay zeka dört yılda nereye geldi?</h1>
-      <p class="lede" id="subtitle">Dil modelleri, görsel ve video üretme araçları, hızlandırıcı yongalar; bir de başarımı tek sayıya indiren üç grafik. Dokuz çizelge, hepsi birincil kaynaktan betikle çıkarıldı.</p>
+      <p class="lede" id="subtitle">Dil modelleri, görsel ve video üretme araçları, hızlandırıcı yongalar; bir de başarımı tek sayıya indiren üç grafik. On çizelge ve tablo, hepsi birincil kaynaktan betikle çıkarıldı.</p>
       <div class="hero-stat">
-        <div><b id="stat1-n">18×</b><span id="stat1-l">zekâ endeksi: 3,6 → 65,7</span></div>
-        <div><b id="stat2-n">472</b><span id="stat2-l">bağımsız ölçülen model</span></div>
-        <div><b id="stat3-n">9</b><span id="stat3-l">çizelge ve tablo</span></div>
+        <div><b id="stat1-n">10×</b><span id="stat1-l">zekâ endeksi (v4.3): 5,5 → 57,6</span></div>
+        <div><b id="stat2-n">505</b><span id="stat2-l">bağımsız ölçülen model</span></div>
+        <div><b id="stat3-n">10</b><span id="stat3-l">çizelge ve tablo</span></div>
       </div>
       <div class="hero-cta">
         <a class="btn btn-ana" id="cta-1" href="#pane-llm" onclick="setCategory('llm');return false;">Çizelgelere başla</a>
@@ -465,7 +477,7 @@
     <figure class="hero-deck">
       <button class="dcard d1" id="deck-1" onclick="setCategory('llm')" aria-label="LLM zaman çizelgesi">
         <img src="onizleme-llm.png" alt="" width="720" height="480" loading="eager">
-        <span class="cap" id="deck-1-cap">173 dil modeli</span></button>
+        <span class="cap" id="deck-1-cap">182 dil modeli</span></button>
       <button class="dcard d2" id="deck-2" onclick="setCategory('intel')" aria-label="Zekâ endeksi">
         <img src="onizleme-intel.png" alt="" width="720" height="480" loading="eager">
         <span class="cap" id="deck-2-cap">Başarım tek sayıyla</span></button>
@@ -562,13 +574,25 @@
     <h2 class="section-title"><span class="num">6</span><span id="sectitle-intel"></span></h2>
     <p id="desc-intel" class="desc"></p>
     <div class="timeline-container">
-      <div class="vending-wrap" style="height:660px;min-height:660px">
-        <canvas id="intelChart" width="1400" height="620"></canvas>
+      <div class="open-ctrl">
+        <label><input type="checkbox" id="intel-acik" onchange="renderIntel51()"> <span id="intel-acik-l"></span></label>
+        <span id="intel-count"></span>
       </div>
+      <div class="i51" id="intel51"></div>
       <div class="download-bar">
-        <a id="dl-intel" href="intelligence_index_tr.png" download>PNG İndir / Download PNG</a>
+        <a id="dl-intel51" href="intelligence_index_v51_tr.png" download>PNG İndir / Download PNG</a>
         <a href="https://artificialanalysis.ai/" target="_blank">Kaynak: Artificial Analysis</a>
       </div>
+      <details class="i51-arsiv" id="intel-arsiv" ontoggle="if(this.open) renderIntelChart();">
+        <summary id="intel-arsiv-bas"></summary>
+        <p id="intel-arsiv-metin" class="open-note"></p>
+        <div class="vending-wrap" style="height:660px;min-height:660px">
+          <canvas id="intelChart" width="1400" height="620"></canvas>
+        </div>
+        <div class="download-bar">
+          <a id="dl-intel" href="intelligence_index_tr.png" download>PNG İndir / Download PNG</a>
+        </div>
+      </details>
     </div>
   </div>
 
@@ -661,22 +685,28 @@
 </footer>
 
 <script>
-  const ASSET_V = "20261222b";
+  const INTEL_COLORS = {"Anthropic":"#d97757","OpenAI":"#10a37f","Google":"#4285F4","xAI":"#1da1f2",
+    "Meta":"#0668E1","DeepSeek":"#ef4444","Alibaba":"#7C3AED","Moonshot":"#14B8A6","Z.ai":"#BE185D",
+    "MiniMax":"#C77DFF","Mistral":"#fa8005","ByteDance":"#22D3EE","Microsoft":"#F25022",
+    "Amazon":"#ff9900","NVIDIA":"#76b900"};
+  // Guncel siralama (AA v5.1): _kod/ii51_uret.py uretir; elle duzenleme. [model, sirket, puan, acik]
+  const intel51 = {"t":"2026-12-22","d":[["Claude Opus 5.6","Anthropic",64.8,0],["Claude Fable 5.2","Anthropic",61.6,0],["GPT-6.3 Astra","OpenAI",61.5,0],["Claude Sonnet 5.6","Anthropic",59.1,0],["Gemini 4 Neon","Google",59.1,0],["Gemini 4 Carbon","Google",55.1,0],["Gemini 4 Helium","Google",54.8,0],["GPT-6.2 Sol","OpenAI",53.8,0],["Gemini 4 Hydrogen","Google",49.9,0],["GPT-6.1 Terra","OpenAI",47.0,0],["Muse Wonder Full","Meta",46.5,0],["Kimi K3.1 Pro","Moonshot",43.1,1],["Kimi K3.2 Flash","Moonshot",42.9,0],["MiniMax-M4","MiniMax",42.7,0],["Muse Wonder","Meta",39.9,0],["Qwen4 Max","Alibaba",39.2,0],["DeepSeek V4.1 Flash","DeepSeek",37.7,1],["SubQ Savant 1.5","Subquadratic",37.4,0],["GLM-5.4","Z.ai",37.2,0],["Muse Ember 1.1","Meta",37.1,0],["Mistral 5 Flash","Mistral",36.7,1],["Step 5","StepFun",36.5,0],["Amazon Ergo","Amazon",34.8,1],["Claude Haiku 5.5","Anthropic",34.1,0],["Grok 4.7","xAI",34.0,0],["Mistral 5 Nano","Mistral",33.3,1],["Tencent Hy4","Tencent",32.2,1],["Muse Glimmer 1.5","Meta",31.0,1],["Ling 3.2 Flash","InclusionAI",29.5,1],["ERNIE 5.5 Flash","Baidu",28.9,1],["Inkling 2 Small","Thinking Machines",27.8,1],["MiMo-V2.6-Pro","Xiaomi",27.4,1],["GLM-5.3-Flash","Z.ai",25.9,1],["Mistral Large 4","Mistral",24.4,1],["GPT-6 Luna","OpenAI",24.4,0],["Qwen4 35B A3B","Alibaba",23.9,1],["Solar Mini 4.5","Upstage",22.7,0],["Tencent Hy4 Flash","Tencent",22.3,1],["Inkling 2 Mini","Thinking Machines",19.0,1],["Beam 1.0","Reflection",15.4,1],["Nemotron 3.5 Super VL","NVIDIA",12.5,1],["Command A+","Cohere",5.9,1],["North Mini Code","Cohere",3.3,1]]};
+  const ASSET_V = "20261222c";
   // Karsilastirma tablosu artik sayfaya gomulu (shadow DOM); iframe/fitCmp yok.
   const labels = {
     tr: {
       htmlLang: "tr",
-      hero_eyebrow: "Bağımsız ölçümlerle · Kasım 2022 – Ağustos 2026",
-      stat1_n: "18×", stat1_l: "zekâ endeksi: 3,6 → 65,7",
-      stat2_n: "472", stat2_l: "bağımsız ölçülen model",
-      stat3_n: "9",   stat3_l: "çizelge ve tablo",
+      hero_eyebrow: "Bağımsız ölçümlerle · Kasım 2022 – Aralık 2026",
+      stat1_n: "10×", stat1_l: "zekâ endeksi (v4.3): 5,5 → 57,6",
+      stat2_n: "505", stat2_l: "bağımsız ölçülen model",
+      stat3_n: "10",  stat3_l: "çizelge ve tablo",
       cta1: "Çizelgelere başla",
       cta2: "Başarımı tek sayıyla gör",
-      deck1: "173 dil modeli",
+      deck1: "182 dil modeli",
       deck2: "Başarım tek sayıyla",
       deck3: "Bir yıllık otomat işletmesi",
       title: "Yapay zeka dört yılda nereye geldi?",
-      subtitle: "Dil modelleri, görsel ve video üretme araçları, hızlandırıcı yongalar; bir de başarımı tek sayıya indiren üç grafik. Dokuz çizelge, hepsi birincil kaynaktan betikle çıkarıldı.",
+      subtitle: "Dil modelleri, görsel ve video üretme araçları, hızlandırıcı yongalar; bir de başarımı tek sayıya indiren üç grafik. On çizelge ve tablo, hepsi birincil kaynaktan betikle çıkarıldı.",
       author: "Derleyen:",
       updated: "Son güncelleme: 29 Ağustos 2026",
       footer: 'Bu çizelgeler düzenli olarak güncellenmektedir. Eksik veya hatalı bir model gördüyseniz lütfen <a href="mailto:bilgi@oguzergin.net">bilgi@oguzergin.net</a> adresine bildirin.',
@@ -684,7 +714,11 @@
       cat_image: "Görsel Üretme",
       cat_compare: "Karşılaştırma Tablosu",
       cat_intel: "Zekâ Endeksi",
-      desc_intel: "<strong>Modellerin başarımı tek sayıyla.</strong> Artificial Analysis Zekâ Endeksi, her modeli aynı sınav bataryasından geçirip 0-100 arası tek bir puana indiriyor. Gri noktalar ölçülen 505 modeli, sarı merdiven ise o güne kadarki en iyiyi gösteriyor: Kasım 2022'de 5,5 olan zirve bugün 57,6. Yeşil kesikli çizgi ise <strong>açık ağırlıklı</strong> modellerin sınırı: aradaki makas Moonshot'un Kimi K3.1 Pro'su ile 2,5 puana indi. Noktaların üzerine gelince model adı ve puanı görünür. Sayılar endeksin v4.3 sürümünden; Artificial Analysis Eylül 2026'da ölçütleri zorlaştırıp bütün geçmişi yeniden puanladı, o yüzden değerler önceki sürümdekinden düşük.",
+      desc_intel: "<strong>Modellerin başarımı tek sayıyla.</strong> Artificial Analysis Zekâ Endeksi, her modeli aynı sınav bataryasından geçirip 0-100 arası tek bir puana indiriyor. Aşağıda endeksin güncel <strong>v5.1</strong> sürümünde puanı olan {n} model var ({t}); her modelin en yüksek puanlı ayarı alındı. Yeşil çerçeve ağırlıkları açık modelleri gösteriyor. Artificial Analysis Aralık 2026'da ölçütleri yeniledi ve şimdilik yalnız güncel modelleri puanladı; listede olmayan modelin yeni ölçekte puanı yok demektir.",
+      intel_arsiv_bas: "Arşiv: 2022-2026 gelişimi (eski ölçek, v4.3)",
+      intel_arsiv: "Gri noktalar ölçülen 505 modeli, sarı merdiven ise o güne kadarki en iyiyi gösteriyor: Kasım 2022'de 5,5 olan zirve Kasım 2026'da 57,6 oldu. Yeşil kesikli çizgi ise <strong>açık ağırlıklı</strong> modellerin sınırı: aradaki makas Moonshot'un Kimi K3.1 Pro'su ile 2,5 puana indi. Noktaların üzerine gelince model adı ve puanı görünür. Sayılar endeksin v4.3 sürümünden; üstteki v5.1 puanlarıyla karşılaştırılamaz ve artık güncellenmiyor.",
+      intel_acik: "Yalnız açık ağırlıklı modeller",
+      img_intel51: "intelligence_index_v51_tr.png",
       alt_intel: "Yapay Zeka Zekâ Endeksi Zaman Çizelgesi",
       cat_imgelo: "Görsel Elo",
       cat_videlo: "Video Elo",
@@ -696,7 +730,7 @@
       desc_videlo: "<strong>Video üretme modellerinin başarımı tek sayıyla.</strong> Aynı körlemesine oylama yöntemi, metinden video üreten 33 model için. Ocak 2026'da 965 olan zirve, Ağustos 2026'da Alibaba'nın Wan 3.0'ı ile 1175'e çıktı. Artificial Analysis video arenasını <strong>AA-Video-T2V v2.1</strong> ölçeğine taşıdı: eski listedeki 92 modelin çoğu yeni tabloda yok, kalanların puanı da 100-250 aşağı kaydı. Eski ölçekteki çizelge donduruldu, bağlantısı aşağıda. Sayılar 10 Kasım 2026 görüntüsü.",
       cat_vending: "Vending-Bench",
       cat_open: "Açık Modeller",
-      desc_open: "<strong>Açık ağırlıklı modeller: boyut, bellek ve başarım.</strong> Ağırlıkları indirilip kendi donanımınızda çalıştırılabilen {n} model: Artificial Analysis Zekâ Endeksi'nde puanı olan, son 18 ayda çıkmış açık modeller, her birinin en iyi akıl yürütme ayarı tek satırda. Bellek sütunları yalnız ağırlıkların kapladığı yer: <strong>BF16 = parametre × 2 bayt</strong>, <strong>4 bit ≈ parametre × 0,55 bayt</strong> (0,5 bayt + %10 ek yük). Bağlam önbelleği (KV) ve çalışma ek yükü dahil değil; gerçek ihtiyaç daha yüksek. Endeks iki sürümde veriliyor: <strong>v5.0.2</strong> (17 Aralık 2026 görüntüsü, {n502} model) ve <strong>v5.1</strong> (19 Aralık 2026, {n51} model). Artificial Analysis bu hafta v5.1'e geçti ve şimdilik az sayıda açık modeli yeniden ölçtü; iki sürümün sayıları birbiriyle, Zekâ Endeksi bölümündeki v4.3 sayılarıyla da karşılaştırılamaz. Sütun başlığına tıklayınca tablo sıralanır.",
+      desc_open: "<strong>Açık ağırlıklı modeller: boyut, bellek ve başarım.</strong> Ağırlıkları indirilip kendi donanımınızda çalıştırılabilen {n} model: Artificial Analysis Zekâ Endeksi'nde puanı olan, son 18 ayda çıkmış açık modeller, her birinin en iyi akıl yürütme ayarı tek satırda. Bellek sütunları yalnız ağırlıkların kapladığı yer: <strong>BF16 = parametre × 2 bayt</strong>, <strong>4 bit ≈ parametre × 0,55 bayt</strong> (0,5 bayt + %10 ek yük). Bağlam önbelleği (KV) ve çalışma ek yükü dahil değil; gerçek ihtiyaç daha yüksek. Endeks iki sürümde veriliyor: <strong>v5.0.2</strong> (17 Aralık 2026 görüntüsü, {n502} model) ve <strong>v5.1</strong> (19 Aralık 2026, {n51} model). Artificial Analysis bu hafta v5.1'e geçti ve şimdilik az sayıda açık modeli yeniden ölçtü; iki sürümün sayıları birbiriyle karşılaştırılamaz. v5.1 sütunu, Zekâ Endeksi bölümündeki güncel sıralamayla aynı ölçektedir. Sütun başlığına tıklayınca tablo sıralanır.",
       open_cols: ["Model", "Şirket", "Çıkış", "Toplam param.", "Etkin param.", "BF16 bellek", "4 bit bellek", "AA v5.0.2", "AA v5.1", "Bağlam", "Lisans"],
       open_dense: "yoğun",
       open_fit: "Yalnız tek ekran kartına sığanlar (4 bit ≤ 24 GB)",
@@ -710,7 +744,7 @@
       dl_source: "Kaynak: Andon Labs",
       show_all: "Hepsini Göster",
       hide_all: "Hepsini Gizle",
-      desc_llm: "<strong>238 büyük dil modeli</strong>, çıkış tarihine göre sıralı. 24 model ailesi (açık ve kapalı ağırlıklı), Kasım 2022'den günümüze.",
+      desc_llm: "<strong>239 büyük dil modeli</strong>, çıkış tarihine göre sıralı. 24 model ailesi (açık ve kapalı ağırlıklı), Kasım 2022'den günümüze.",
       desc_image: "<strong>22 görsel üretme aracı, 107 sürüm.</strong> DALL-E, Midjourney, Imagen, FLUX, Stable Diffusion ve daha fazlası. 2021'den günümüze.",
       desc_video: "<strong>Yapay Zeka Video Üretme Araçları Zaman Çizelgesi.</strong> 22 araç · 85 sürüm · Şubat 2023 – Kasım 2026",
       desc_compare: "<strong>Öncü LLM karşılaştırma tablosu.</strong> 52 model × 70 benchmark. Her satır renk skalalı (yeşil = en iyi, kırmızı = en kötü), en yüksek skor çerçeveli. Anthropic, OpenAI, Google, Moonshot, Z.AI, Alibaba, DeepSeek, xAI, Meta modelleri yan yana.",
@@ -725,7 +759,7 @@
       dl_other_all: "Son 2 yıl · PNG",
       img_llm_2y: "ai_timeline_2yil_tr.png",
       img_llm_2y_linkedin: "ai_timeline_2yil_tr_linkedin.png",
-      desc_llm_2y: "<strong>181 büyük dil modeli</strong>, çıkış tarihine göre sıralı. Ocak 2025'ten günümüze; modellerin üçte ikisi bu iki yıla sığıyor, o yüzden burada daha rahat okunuyor.",
+      desc_llm_2y: "<strong>182 büyük dil modeli</strong>, çıkış tarihine göre sıralı. Ocak 2025'ten günümüze; modellerin üçte ikisi bu iki yıla sığıyor, o yüzden burada daha rahat okunuyor.",
       img_llm: "ai_timeline_final_tr.png",
       img_llm_linkedin: "ai_timeline_final_tr_linkedin.png",
       img_image: "ai_image_gen_timeline_tr.png",
@@ -746,17 +780,17 @@
     },
     en: {
       htmlLang: "en",
-      hero_eyebrow: "Independently measured · November 2022 – August 2026",
-      stat1_n: "18×", stat1_l: "intelligence index: 3.6 to 65.7",
-      stat2_n: "472", stat2_l: "independently measured models",
-      stat3_n: "9",   stat3_l: "charts and tables",
+      hero_eyebrow: "Independently measured · November 2022 – December 2026",
+      stat1_n: "10×", stat1_l: "intelligence index (v4.3): 5.5 to 57.6",
+      stat2_n: "505", stat2_l: "independently measured models",
+      stat3_n: "10",  stat3_l: "charts and tables",
       cta1: "Start with the timelines",
       cta2: "Capability as one number",
-      deck1: "173 language models",
+      deck1: "182 language models",
       deck2: "Capability as one number",
       deck3: "A year of running a vending business",
       title: "Where has AI got to in four years?",
-      subtitle: "Language models, image and video generation tools, accelerator chips, plus three charts that reduce capability to a single number. Nine charts, every number pulled from primary sources by script.",
+      subtitle: "Language models, image and video generation tools, accelerator chips, plus three charts that reduce capability to a single number. Ten charts and tables, every number pulled from primary sources by script.",
       author: "Compiled by:",
       updated: "Last updated: August 29, 2026",
       footer: 'These timelines are updated regularly. If you spot a missing or incorrect model, please report to <a href="mailto:bilgi@oguzergin.net">bilgi@oguzergin.net</a>.',
@@ -764,7 +798,11 @@
       cat_image: "Image Generation",
       cat_compare: "Comparison Table",
       cat_intel: "Intelligence Index",
-      desc_intel: "<strong>Model capability as a single number.</strong> The Artificial Analysis Intelligence Index puts every model through the same battery of evaluations and reduces it to one 0-100 score. Grey dots are the 505 measured models; the yellow staircase is the best available at each point in time: from 5.5 in November 2022 to 57.6 today. The green dashed line is the <strong>open-weights</strong> frontier: the gap has narrowed to 2.5 points against Moonshot's Kimi K3.1 Pro. Hover a point for the model name and score. Figures are from v4.3 of the index; Artificial Analysis made its evaluations harder in September 2026 and rescored the entire history, so values sit lower than in earlier versions.",
+      desc_intel: "<strong>Model capability as a single number.</strong> The Artificial Analysis Intelligence Index puts every model through the same battery of evaluations and reduces it to one 0-100 score. Below are the {n} models scored on the current <strong>v5.1</strong> version of the index ({t}), each at its highest-scoring setting. A green outline marks models with open weights. Artificial Analysis renewed its evaluations in December 2026 and has so far scored only current models; a model missing here has no score on the new scale.",
+      intel_arsiv_bas: "Archive: progress 2022-2026 (old scale, v4.3)",
+      intel_arsiv: "Grey dots are the 505 measured models; the yellow staircase is the best available at each point in time: from 5.5 in November 2022 to 57.6 in November 2026. The green dashed line is the <strong>open-weights</strong> frontier: the gap has narrowed to 2.5 points against Moonshot's Kimi K3.1 Pro. Hover a point for the model name and score. Figures are from v4.3 of the index; they cannot be compared with the v5.1 scores above and are no longer updated.",
+      intel_acik: "Open-weights models only",
+      img_intel51: "intelligence_index_v51.png",
       alt_intel: "AI Intelligence Index Over Time",
       cat_imgelo: "Image Elo",
       cat_videlo: "Video Elo",
@@ -776,7 +814,7 @@
       desc_videlo: "<strong>Video generation capability as a single number.</strong> The same blind-vote method for 33 text-to-video models. The best score rose from 965 in January 2026 to 1175 with Alibaba's Wan 3.0 in August 2026. Artificial Analysis moved the video arena to the <strong>AA-Video-T2V v2.1</strong> scale: most of the 92 models on the old board are gone, and those that remain dropped by 100-250 points. The old-scale chart is frozen and linked below. Figures are a snapshot of 10 November 2026.",
       cat_vending: "Vending-Bench",
       cat_open: "Open Models",
-      desc_open: "<strong>Open-weights models: size, memory and capability.</strong> {n} models whose weights you can download and run on your own hardware: open models released in the last 18 months that have an Artificial Analysis Intelligence Index score, one row per model at its best reasoning setting. Memory columns cover the weights only: <strong>BF16 = parameters × 2 bytes</strong>, <strong>4-bit ≈ parameters × 0.55 bytes</strong> (0.5 bytes + 10% overhead). KV cache and runtime overhead are not included, so real requirements are higher. The index is shown in two versions: <strong>v5.0.2</strong> (snapshot of 17 December 2026, {n502} models) and <strong>v5.1</strong> (19 December 2026, {n51} models). Artificial Analysis moved to v5.1 this week and has so far re-measured only a few open models; the two versions cannot be compared with each other, nor with the v4.3 figures in the Intelligence Index section. Click a column header to sort.",
+      desc_open: "<strong>Open-weights models: size, memory and capability.</strong> {n} models whose weights you can download and run on your own hardware: open models released in the last 18 months that have an Artificial Analysis Intelligence Index score, one row per model at its best reasoning setting. Memory columns cover the weights only: <strong>BF16 = parameters × 2 bytes</strong>, <strong>4-bit ≈ parameters × 0.55 bytes</strong> (0.5 bytes + 10% overhead). KV cache and runtime overhead are not included, so real requirements are higher. The index is shown in two versions: <strong>v5.0.2</strong> (snapshot of 17 December 2026, {n502} models) and <strong>v5.1</strong> (19 December 2026, {n51} models). Artificial Analysis moved to v5.1 this week and has so far re-measured only a few open models; the two versions cannot be compared with each other. The v5.1 column uses the same scale as the current ranking in the Intelligence Index section. Click a column header to sort.",
       open_cols: ["Model", "Company", "Release", "Total params", "Active params", "BF16 memory", "4-bit memory", "AA v5.0.2", "AA v5.1", "Context", "License"],
       open_dense: "dense",
       open_fit: "Only models that fit one graphics card (4-bit ≤ 24 GB)",
@@ -790,7 +828,7 @@
       dl_source: "Source: Andon Labs",
       show_all: "Show All",
       hide_all: "Hide All",
-      desc_llm: "<strong>238 large language models</strong>, sorted by release date. 24 model families (open and closed weights), from November 2022 to today.",
+      desc_llm: "<strong>239 large language models</strong>, sorted by release date. 24 model families (open and closed weights), from November 2022 to today.",
       desc_image: "<strong>22 image generation tools, 107 versions.</strong> DALL-E, Midjourney, Imagen, FLUX, Stable Diffusion and more — from 2021 to today.",
       desc_video: "<strong>AI Video Generation Tools Timeline.</strong> 22 tools · 85 versions · Feb 2023 – Nov 2026",
       desc_compare: "<strong>Frontier LLM comparison table.</strong> 52 models × 70 benchmarks. Each row color-scaled (green = best, red = worst), top score framed. Anthropic, OpenAI, Google, Moonshot, Z.AI, Alibaba, DeepSeek, xAI, Meta models side by side.",
@@ -805,7 +843,7 @@
       dl_other_all: "Last 2 years · PNG",
       img_llm_2y: "ai_timeline_2yil.png",
       img_llm_2y_linkedin: "ai_timeline_2yil_linkedin.png",
-      desc_llm_2y: "<strong>181 large language models</strong>, sorted by release date. From January 2025 to today; two thirds of all tracked models fall in these two years, which is why they read more clearly here.",
+      desc_llm_2y: "<strong>182 large language models</strong>, sorted by release date. From January 2025 to today; two thirds of all tracked models fall in these two years, which is why they read more clearly here.",
       img_llm: "ai_timeline_final.png",
       img_llm_linkedin: "ai_timeline_final_linkedin.png",
       img_image: "ai_image_gen_timeline.png",
@@ -887,7 +925,11 @@
     document.getElementById("sectitle-hardware").textContent = L.cat_hardware;
     document.getElementById("sectitle-compare").textContent = L.cat_compare;
     document.getElementById("sectitle-intel").textContent = L.cat_intel;
-    document.getElementById("desc-intel").innerHTML = L.desc_intel;
+    document.getElementById("intel-acik-l").textContent = L.intel_acik;
+    document.getElementById("intel-arsiv-bas").textContent = L.intel_arsiv_bas;
+    document.getElementById("intel-arsiv-metin").innerHTML = L.intel_arsiv;
+    document.getElementById("dl-intel51").href = L.img_intel51 + "?v=" + ASSET_V;
+    renderIntel51();
     document.getElementById("sectitle-imgelo").textContent = L.cat_imgelo;
     document.getElementById("desc-imgelo").innerHTML = L.desc_imgelo;
     document.getElementById("sectitle-videlo").textContent = L.cat_videlo;
@@ -1145,11 +1187,25 @@
   // === ZEKA ENDEKSI (Artificial Analysis) ===
   // [tarih, endeks, model, sirket]
   const intelData = [["2022-11-30",5.5,"GPT-3.5 Turbo","OpenAI",0],["2023-02-24",5.0,"Llama 65B","Meta",1],["2023-03-14",5.0,"Claude Instant","Anthropic",0],["2023-03-14",6.7,"GPT-4","OpenAI",0],["2023-05-10",5.4,"PALM-2","Google",0],["2023-07-11",5.5,"Claude 2.0","Anthropic",0],["2023-07-18",5.3,"Llama 2 Chat 13B","Meta",1],["2023-07-18",5.3,"Llama 2 Chat 70B","Meta",1],["2023-07-18",5.7,"Llama 2 Chat 7B","Meta",1],["2023-09-25",5.0,"Qwen Chat 14B","Alibaba",1],["2023-09-27",5.0,"Mistral 7B Instruct","Mistral",1],["2023-11-06",7.0,"GPT-4 Turbo","OpenAI",0],["2023-11-21",5.6,"Claude 2.1","Anthropic",0],["2023-11-29",5.3,"DeepSeek LLM 67B Chat","DeepSeek",1],["2023-11-30",5.4,"Qwen Chat 72B","Alibaba",1],["2023-12-06",5.3,"Gemini 1.0 Pro","Google",0],["2023-12-06",5.8,"Gemini 1.0 Ultra","Google",0],["2023-12-11",5.1,"Mixtral 8x7B Instruct","Mistral",1],["2023-12-11",5.5,"Mistral Medium","Mistral",0],["2023-12-18",5.3,"OpenChat 3.5","OpenChat",1],["2024-01-25",6.4,"Solar Mini","Upstage",1],["2024-02-26",5.5,"Mistral Small","Mistral",0],["2024-02-26",5.8,"Mistral Large","Mistral",0],["2024-02-26",6.3,"Phi-4 Mini Instruct","Microsoft",1],["2024-03-04",5.6,"Claude 3 Haiku","Anthropic",0],["2024-03-04",5.9,"Claude 3 Sonnet","Anthropic",0],["2024-03-04",8.7,"Claude 3 Opus","Anthropic",0],["2024-03-12",5.0,"Command-R","Cohere",1],["2024-03-17",6.3,"Grok-1","xAI",1],["2024-03-27",5.3,"DBRX Instruct","Databricks",1],["2024-04-04",5.3,"Command-R+","Cohere",1],["2024-04-17",5.7,"Mixtral 8x22B Instruct","Mistral",1],["2024-04-18",4.8,"Llama 3 Instruct 8B","Meta",1],["2024-04-18",5.5,"Llama 3 Instruct 70B","Meta",1],["2024-04-23",5.8,"Phi-3 Mini Instruct 3.8B","Microsoft",1],["2024-04-24",5.4,"Arctic Instruct","Snowflake",1],["2024-04-25",5.7,"Qwen1.5 Chat 110B","Alibaba",1],["2024-05-06",5.5,"DeepSeek-V2-Chat","DeepSeek",1],["2024-05-13",7.3,"GPT-4o","OpenAI",0],["2024-05-14",5.9,"Gemini 1.5 Flash","Google",0],["2024-05-15",6.4,"Gemini 1.5 Pro","Google",0],["2024-06-07",6.3,"Qwen2 Instruct 72B","Alibaba",1],["2024-06-17",5.3,"DeepSeek Coder V2 Lite Instruct","DeepSeek",1],["2024-06-17",6.0,"DeepSeek-Coder-V2","DeepSeek",1],["2024-06-21",7.2,"Claude 3.5 Sonnet","Anthropic",0],["2024-07-18",6.7,"GPT-4o mini","OpenAI",0],["2024-07-23",6.6,"Llama 3.1 Instruct 70B","Meta",1],["2024-07-23",6.9,"Llama 3.1 Instruct 8B","Meta",1],["2024-07-23",7.3,"Llama 3.1 Instruct 405B","Meta",1],["2024-07-24",6.8,"Mistral Large 2","Mistral",1],["2024-08-06",7.7,"GPT-4o","OpenAI",0],["2024-08-13",6.9,"Grok Beta","xAI",0],["2024-08-15",6.0,"Hermes 3 - Llama-3.1 70B","Nous Research",1],["2024-08-22",5.2,"Jamba 1.5 Mini","AI21 Labs",1],["2024-08-22",6.0,"Jamba 1.5 Large","AI21 Labs",1],["2024-09-06",6.6,"DeepSeek-V2.5","DeepSeek",1],["2024-09-12",9.8,"o1-mini","OpenAI",0],["2024-09-12",11.4,"o1-preview","OpenAI",0],["2024-09-17",5.8,"Mistral Small","Mistral",1],["2024-09-19",5.8,"Qwen2.5 Coder Instruct 7B","Alibaba",1],["2024-09-19",6.9,"Qwen2.5 Instruct 32B","Alibaba",1],["2024-09-19",7.7,"Qwen2.5 Instruct 72B","Alibaba",1],["2024-09-24",7.1,"Gemini 1.5 Flash","Google",0],["2024-09-24",7.9,"Gemini 1.5 Pro","Google",0],["2024-09-25",4.8,"Llama 3.2 Instruct 1B","Meta",1],["2024-09-25",5.4,"Llama 3.2 Instruct 11B","Meta",1],["2024-09-25",5.6,"Molmo 7B-D","Allen Institute for AI",1],["2024-09-25",5.7,"Llama 3.2 Instruct 3B","Meta",1],["2024-09-25",6.4,"Llama 3.2 Instruct 90B","Meta",1],["2024-09-30",5.4,"LFM 40B","Liquid AI",0],["2024-10-03",6.2,"Gemini 1.5 Flash-8B","Google",0],["2024-10-04",6.4,"Reka Flash","Reka AI",0],["2024-10-15",6.9,"Llama 3.1 Nemotron Instruct 70B","NVIDIA",1],["2024-10-22",7.9,"Claude 3.5 Sonnet","Anthropic",0],["2024-10-22",8.9,"Claude 3.5 Haiku","Anthropic",0],["2024-11-11",6.7,"Qwen2.5 Coder Instruct 32B","Alibaba",1],["2024-11-18",6.4,"Qwen2.5 Turbo","Alibaba",0],["2024-11-18",7.1,"Pixtral Large","Mistral",1],["2024-11-18",7.6,"Mistral Large 2","Mistral",1],["2024-11-20",8.4,"GPT-4o","OpenAI",0],["2024-11-26",5.6,"OLMo 2 7B","Allen Institute for AI",1],["2024-11-27",7.6,"QwQ 32B-Preview","Alibaba",1],["2024-12-03",5.9,"Nova Micro","Amazon",0],["2024-12-03",6.7,"Nova Lite","Amazon",0],["2024-12-03",7.0,"Nova Pro","Amazon",0],["2024-12-05",15.2,"o1","OpenAI",0],["2024-12-06",7.7,"Llama 3.3 Instruct 70B","Meta",1],["2024-12-10",6.6,"DeepSeek-V2.5","DeepSeek",1],["2024-12-11",8.2,"Gemini 2.0 Flash","Google",0],["2024-12-12",5.9,"Phi-4","Microsoft",1],["2024-12-12",7.1,"Grok 2","xAI",1],["2024-12-19",6.6,"Gemini 2.0 Flash Thinking Experimental","Google",0],["2024-12-26",8.5,"DeepSeek V3","DeepSeek",1],["2025-01-20",5.5,"DeepSeek R1 Distill Qwen 1.5B","DeepSeek",1],["2025-01-20",6.5,"DeepSeek R1 Distill Llama 8B","DeepSeek",1],["2025-01-20",7.8,"DeepSeek R1 Distill Qwen 14B","DeepSeek",1],["2025-01-20",7.9,"DeepSeek R1 Distill Llama 70B","DeepSeek",1],["2025-01-20",8.4,"DeepSeek R1 Distill Qwen 32B","DeepSeek",1],["2025-01-20",11.4,"DeepSeek R1","DeepSeek",1],["2025-01-21",7.6,"Sonar Pro","Perplexity",0],["2025-01-21",7.7,"Sonar","Perplexity",0],["2025-01-21",9.4,"Gemini 2.0 Flash Thinking Experimental","Google",0],["2025-01-28",8.0,"Qwen2.5 Max","Alibaba",0],["2025-01-28",8.7,"Sonar Reasoning","Perplexity",0],["2025-01-28",11.8,"Sonar Reasoning Pro","Perplexity",0],["2025-01-30",6.7,"Mistral Small 3","Mistral",1],["2025-01-30",7.2,"Llama 3.1 Tulu3 405B","Allen Institute for AI",1],["2025-01-31",12.5,"o3-mini","OpenAI",0],["2025-02-05",7.3,"Gemini 2.0 Flash-Lite","Google",0],["2025-02-05",8.7,"Gemini 2.0 Pro Experimental","Google",0],["2025-02-05",8.9,"Gemini 2.0 Flash","Google",0],["2025-02-13",5.1,"DeepHermes 3 - Llama-3.1 8B Preview","Nous Research",1],["2025-02-15",7.2,"GPT-4o","OpenAI",0],["2025-02-17",6.5,"Mistral Saba","Mistral",0],["2025-02-18",6.4,"R1 1776","Perplexity",1],["2025-02-19",10.4,"Grok 3 Reasoning Beta","xAI",0],["2025-02-19",12.1,"Grok 3","xAI",0],["2025-02-19",14.6,"Grok 3 mini Reasoning","xAI",0],["2025-02-24",17.7,"Claude 3.7 Sonnet","Anthropic",0],["2025-02-25",7.4,"Gemini 2.0 Flash-Lite","Google",0],["2025-02-26",5.8,"Phi-4 Multimodal Instruct","Microsoft",1],["2025-02-27",9.6,"GPT-4.5","OpenAI",0],["2025-03-05",9.5,"QwQ 32B","Alibaba",1],["2025-03-06",5.2,"Jamba 1.6 Mini","AI21 Labs",1],["2025-03-06",6.0,"Jamba 1.6 Large","AI21 Labs",1],["2025-03-10",5.6,"Reka Flash 3","Reka AI",1],["2025-03-12",3.8,"Gemma 3 12B Instruct","Google",1],["2025-03-12",4.8,"Gemma 3 4B Instruct","Google",1],["2025-03-12",4.9,"Gemma 3 27B Instruct","Google",1],["2025-03-13",4.8,"Gemma 3 1B Instruct","Google",1],["2025-03-13",6.0,"OLMo 2 32B","Allen Institute for AI",1],["2025-03-13",6.1,"DeepHermes 3 - Mistral 24B Preview","Nous Research",1],["2025-03-13",7.0,"Command A","Cohere",1],["2025-03-17",7.1,"Mistral Small 3.1","Mistral",1],["2025-03-18",8.9,"Llama 3.3 Nemotron Super 49B v1","NVIDIA",1],["2025-03-19",12.4,"o1-pro","OpenAI",0],["2025-03-25",9.7,"DeepSeek V3 0324","DeepSeek",1],["2025-03-25",15.0,"Gemini 2.5 Pro Preview","Google",0],["2025-03-27",9.0,"GPT-4o","OpenAI",0],["2025-04-05",6.5,"Llama 4 Scout","Meta",1],["2025-04-05",9.3,"Llama 4 Maverick","Meta",1],["2025-04-07",7.5,"Llama 3.1 Nemotron Ultra 253B v1","NVIDIA",1],["2025-04-14",7.8,"GPT-4.1 nano","OpenAI",0],["2025-04-14",10.2,"GPT-4.1 mini","OpenAI",0],["2025-04-14",12.7,"GPT-4.1","OpenAI",0],["2025-04-16",4.9,"Granite 3.3 8B","IBM",1],["2025-04-16",16.7,"o4-mini","OpenAI",0],["2025-04-16",20.2,"o3","OpenAI",0],["2025-04-17",11.7,"Gemini 2.5 Flash Preview","Google",0],["2025-04-28",4.8,"Qwen3 0.6B","Alibaba",1],["2025-04-28",5.2,"Qwen3 1.7B","Alibaba",1],["2025-04-28",6.0,"Qwen3 8B","Alibaba",1],["2025-04-28",6.7,"Qwen3 14B","Alibaba",1],["2025-04-28",7.2,"Qwen3 4B","Alibaba",1],["2025-04-28",7.3,"Qwen3 32B","Alibaba",1],["2025-04-28",7.6,"Qwen3 30B A3B","Alibaba",1],["2025-04-28",9.5,"Qwen3 235B A22B","Alibaba",1],["2025-04-30",9.2,"Nova Premier","Amazon",0],["2025-05-06",14.5,"Gemini 2.5 Pro Preview","Google",0],["2025-05-07",9.0,"Mistral Medium 3","Mistral",0],["2025-05-20",5.8,"Gemma 3n E4B Instruct Preview","Google",1],["2025-05-20",7.3,"Llama 3.1 Nemotron Nano 4B v1.1","NVIDIA",1],["2025-05-20",9.1,"Solar Pro 2","Upstage",0],["2025-05-20",13.1,"Gemini 2.5 Flash","Google",0],["2025-05-21",8.7,"Devstral Small","Mistral",1],["2025-05-22",18.9,"Claude 4 Sonnet","Anthropic",0],["2025-05-22",20.6,"Claude 4 Opus","Anthropic",0],["2025-05-23",5.3,"Sarvam M","Sarvam",1],["2025-05-28",13.1,"DeepSeek R1 0528","DeepSeek",1],["2025-05-29",8.1,"DeepSeek R1 0528 Qwen3 8B","DeepSeek",1],["2025-06-05",16.1,"Gemini 2.5 Pro","Google",0],["2025-06-10",8.2,"Magistral Small 1","Mistral",1],["2025-06-10",9.1,"Magistral Medium 1","Mistral",0],["2025-06-10",21.9,"o3-pro","OpenAI",0],["2025-06-17",8.5,"Gemini 2.5 Flash-Lite","Google",0],["2025-06-17",10.0,"MiniMax M1 40k","MiniMax",1],["2025-06-17",11.7,"MiniMax M1 80k","MiniMax",1],["2025-06-20",7.0,"Mistral Small 3.2","Mistral",1],["2025-06-26",4.8,"Gemma 3n E2B Instruct","Google",1],["2025-06-26",4.8,"Gemma 3n E4B Instruct","Google",1],["2025-06-30",7.5,"ERNIE 4.5 300B A47B","Baidu",1],["2025-07-07",5.2,"Jamba 1.7 Mini","AI21 Labs",1],["2025-07-07",6.1,"Jamba 1.7 Large","AI21 Labs",1],["2025-07-09",7.5,"Solar Pro 2","Upstage",0],["2025-07-10",4.8,"LFM2 1.2B","Liquid AI",1],["2025-07-10",7.6,"Devstral Small","Mistral",1],["2025-07-10",9.0,"Devstral Medium","Mistral",0],["2025-07-10",22.5,"Grok 4","xAI",0],["2025-07-11",12.7,"Kimi K2","Kimi",1],["2025-07-15",5.3,"Exaone 4.0 1.2B","LG AI Research",1],["2025-07-15",8.2,"EXAONE 4.0 32B","LG AI Research",1],["2025-07-21",12.0,"Qwen3 235B A22B 2507 Instruct","Alibaba",1],["2025-07-22",11.9,"Qwen3 Coder 480B A35B Instruct","Alibaba",1],["2025-07-25",9.0,"Llama Nemotron Super 49B v1.5","NVIDIA",1],["2025-07-25",12.7,"Qwen3 235B A22B 2507","Alibaba",1],["2025-07-28",11.1,"GLM-4.5-Air","Z.ai",1],["2025-07-28",12.8,"GLM-4.5","Z.ai",1],["2025-07-29",7.5,"Qwen3 30B A3B 2507 Instruct","Alibaba",1],["2025-07-30",9.8,"Qwen3 30B A3B 2507","Alibaba",1],["2025-07-31",9.6,"Qwen3 Coder 30B A3B Instruct","Alibaba",1],["2025-08-05",10.0,"gpt-oss-20b","OpenAI",1],["2025-08-05",11.6,"gpt-oss-120b","OpenAI",1],["2025-08-05",22.8,"Claude 4.1 Opus","Anthropic",0],["2025-08-06",6.7,"Qwen3 4B 2507 Instruct","Alibaba",1],["2025-08-06",8.8,"Qwen3 4B 2507","Alibaba",1],["2025-08-07",13.0,"GPT-5 nano","OpenAI",0],["2025-08-07",20.6,"GPT-5 mini","OpenAI",0],["2025-08-07",23.0,"GPT-5","OpenAI",0],["2025-08-11",7.6,"GLM-4.5V","Z.ai",1],["2025-08-12",9.2,"Mistral Medium 3.1","Mistral",0],["2025-08-14",5.1,"Gemma 3 270M","Google",1],["2025-08-18",7.4,"NVIDIA Nemotron Nano 9B V2","NVIDIA",1],["2025-08-20",12.1,"Seed-OSS-36B-Instruct","ByteDance",1],["2025-08-21",13.7,"DeepSeek V3.1","DeepSeek",1],["2025-08-27",7.5,"Hermes 4 - Llama-3.1 405B","Nous Research",1],["2025-08-27",7.9,"Hermes 4 - Llama-3.1 70B","Nous Research",1],["2025-08-28",14.1,"Grok Code Fast 1","xAI",0],["2025-09-02",4.8,"Apertus 8B Instruct","Swiss AI Initiative",1],["2025-09-02",5.1,"Apertus 70B Instruct","Swiss AI Initiative",1],["2025-09-05",12.6,"Qwen3 Max","Alibaba",0],["2025-09-05",15.3,"Kimi K2 0905","Kimi",1],["2025-09-08",10.4,"Gemini 2.5 Flash-Lite Preview","Google",0],["2025-09-09",5.5,"Ling-mini-2.0","InclusionAI",1],["2025-09-11",9.6,"Qwen3 Next 80B A3B Instruct","Alibaba",1],["2025-09-11",11.2,"Qwen3 Next 80B A3B","Alibaba",1],["2025-09-17",7.8,"Ling-flash-2.0","InclusionAI",1],["2025-09-17",8.6,"Magistral Small 1.2","Mistral",1],["2025-09-18",11.8,"Magistral Medium 1.2","Mistral",0],["2025-09-19",7.2,"Ring-flash-2.0","InclusionAI",1],["2025-09-19",17.9,"Grok 4 Fast","xAI",0],["2025-09-22",5.1,"Granite 4.0 Micro","IBM",1],["2025-09-22",6.0,"Granite 4.0 H Small","IBM",1],["2025-09-22",6.0,"Qwen3 Omni 30B A3B Instruct","Alibaba",1],["2025-09-22",7.8,"Qwen3 Omni 30B A3B","Alibaba",1],["2025-09-22",14.8,"DeepSeek V3.1 Terminus","DeepSeek",1],["2025-09-23",5.2,"LFM2 2.6B","Liquid AI",1],["2025-09-23",9.9,"Qwen3 VL 235B A22B Instruct","Alibaba",1],["2025-09-23",13.4,"Qwen3 VL 235B A22B","Alibaba",1],["2025-09-23",15.6,"Qwen3 Max","Alibaba",0],["2025-09-23",24.9,"GPT-5 Codex","OpenAI",0],["2025-09-25",9.3,"Gemini 2.5 Flash-Lite Preview","Google",0],["2025-09-25",15.5,"Gemini 2.5 Flash Preview","Google",0],["2025-09-29",16.6,"DeepSeek V3.2 Exp","DeepSeek",1],["2025-09-29",20.7,"Claude 4.5 Sonnet","Anthropic",0],["2025-09-30",13.8,"Apriel-v1.5-15B-Thinker","ServiceNow",1],["2025-09-30",18.5,"GLM-4.6","Z.ai",1],["2025-10-03",7.9,"Qwen3 VL 30B A3B Instruct","Alibaba",1],["2025-10-03",9.5,"Qwen3 VL 30B A3B","Alibaba",1],["2025-10-07",4.9,"LFM2 8B A1B","Liquid AI",1],["2025-10-08",5.7,"Jamba Reasoning 3B","AI21 Labs",1],["2025-10-08",9.2,"Ling-1T","InclusionAI",1],["2025-10-13",10.9,"Ring-1T","InclusionAI",1],["2025-10-14",5.7,"Qwen3 VL 4B Instruct","Alibaba",1],["2025-10-14",7.0,"Qwen3 VL 4B","Alibaba",1],["2025-10-14",7.3,"Qwen3 VL 8B Instruct","Alibaba",1],["2025-10-14",8.2,"Qwen3 VL 8B","Alibaba",1],["2025-10-15",16.9,"Claude 4.5 Haiku","Anthropic",0],["2025-10-21",8.4,"Qwen3 VL 32B Instruct","Alibaba",1],["2025-10-21",11.9,"Qwen3 VL 32B","Alibaba",1],["2025-10-26",18.6,"MiniMax-M2","MiniMax",1],["2025-10-28",4.8,"Granite 4.0 350M","IBM",1],["2025-10-28",4.8,"Granite 4.0 H 350M","IBM",1],["2025-10-28",5.0,"Granite 4.0 1B","IBM",1],["2025-10-28",5.2,"Granite 4.0 H 1B","IBM",1],["2025-10-28",7.5,"NVIDIA Nemotron Nano 12B v2 VL","NVIDIA",1],["2025-10-29",13.4,"Nova 2.0 Lite","Amazon",0],["2025-10-30",7.3,"Kimi Linear 48B A3B Instruct","Kimi",1],["2025-11-03",16.3,"Qwen3 Max Thinking","Alibaba",0],["2025-11-06",22.0,"Kimi K2 Thinking","Kimi",1],["2025-11-11",16.9,"Doubao Seed Code","ByteDance",0],["2025-11-11",18.6,"KAT-Coder-Pro V1","KwaiKAT",0],["2025-11-13",14.3,"ERNIE 5.0 Thinking Preview","Baidu",0],["2025-11-13",20.4,"GPT-5.1 Codex mini","OpenAI",0],["2025-11-13",23.7,"GPT-5.1 Codex","OpenAI",0],["2025-11-13",24.7,"GPT-5.1","OpenAI",0],["2025-11-18",28.0,"Gemini 3 Pro Preview","Google",0],["2025-11-19",20.4,"Grok 4.1 Fast","xAI",0],["2025-11-20",5.2,"Olmo 3 7B Instruct","Allen Institute for AI",1],["2025-11-20",5.6,"Olmo 3 7B Think","Allen Institute for AI",1],["2025-11-20",6.5,"Olmo 3 32B Think","Allen Institute for AI",1],["2025-11-24",29.1,"Claude Opus 4.5","Anthropic",0],["2025-11-25",13.4,"Apriel-v1.6-15B-Thinker","ServiceNow",1],["2025-11-26",13.6,"Nova 2.0 Omni","Amazon",0],["2025-11-27",10.6,"INTELLECT-3","Prime Intellect",1],["2025-11-27",14.2,"Nova 2.0 Pro Preview","Amazon",0],["2025-12-01",14.5,"DeepSeek V3.2 Speciale","DeepSeek",1],["2025-12-01",21.5,"DeepSeek V3.2","DeepSeek",1],["2025-12-02",4.8,"Ministral 3 3B","Mistral",1],["2025-12-02",5.5,"Ministral 3 8B","Mistral",1],["2025-12-02",6.0,"Ministral 3 14B","Mistral",1],["2025-12-02",9.3,"Mistral Large 3","Mistral",1],["2025-12-04",9.2,"Motif-2-12.7B-Reasoning","Motif Technologies",0],["2025-12-05",9.9,"K2-V2","MBZUAI Institute of Foundation Models",1],["2025-12-08",11.2,"GLM-4.6V","Z.ai",1],["2025-12-09",7.5,"Devstral Small 2","Mistral",1],["2025-12-09",8.6,"Devstral 2","Mistral",1],["2025-12-11",5.0,"Molmo2-8B","Allen Institute for AI",1],["2025-12-11",11.0,"Mi:dm K 2.5 Pro","Korea Telecom",0],["2025-12-11",28.5,"GPT-5.2 Codex","OpenAI",0],["2025-12-11",30.4,"GPT-5.2","OpenAI",0],["2025-12-12",7.1,"Olmo 3.1 32B Think","Allen Institute for AI",1],["2025-12-15",8.9,"NVIDIA Nemotron 3 Nano 30B A3B","NVIDIA",1],["2025-12-15",11.5,"K2 Think V2","MBZUAI Institute of Foundation Models",1],["2025-12-16",22.4,"MiMo-V2-Flash","Xiaomi",1],["2025-12-17",10.4,"Solar Open 100B","Upstage",1],["2025-12-17",26.3,"Gemini 3 Flash Preview","Google",0],["2025-12-22",22.2,"GLM-4.7","Z.ai",1],["2025-12-23",20.9,"MiniMax-M2.1","MiniMax",1],["2025-12-26",11.4,"HyperCLOVA X SEED Think","Naver",1],["2025-12-31",14.4,"K-EXAONE","LG AI Research",1],["2026-01-04",7.8,"Falcon-H1R-7B","TII UAE",1],["2026-01-05",4.8,"LFM2.5-VL-1.6B","Liquid AI",1],["2026-01-05",5.2,"LFM2.5-1.2B-Instruct","Liquid AI",1],["2026-01-13",6.5,"Olmo 3.1 32B Instruct","Allen Institute for AI",1],["2026-01-19",14.9,"GLM-4.7-Flash","Z.ai",1],["2026-01-20",5.2,"LFM2.5-1.2B-Thinking","Liquid AI",1],["2026-01-20",7.7,"Step3 VL 10B","StepFun",1],["2026-01-26",21.3,"Qwen3 Max Thinking","Alibaba",0],["2026-01-27",23.5,"Kimi K2.5","Kimi",1],["2026-01-28",11.5,"LongCat Flash Lite","LongCat",1],["2026-02-02",16.6,"Step 3.5 Flash","StepFun",1],["2026-02-03",9.2,"Qwen3 Coder Next","Alibaba",1],["2026-02-05",31.9,"Claude Opus 4.6","Anthropic",0],["2026-02-05",32.5,"GPT-5.3 Codex","OpenAI",0],["2026-02-10",9.0,"Tri-21B-Think","Trillion Labs",1],["2026-02-10",9.6,"Tri-21B-think Preview","Trillion Labs",1],["2026-02-11",8.4,"Nanbeige4.1-3B","Nanbeige",1],["2026-02-11",27.9,"GLM-5","Z.ai",1],["2026-02-12",22.8,"MiniMax-M2.5","MiniMax",1],["2026-02-16",21.4,"Qwen3.5 397B A17B","Alibaba",1],["2026-02-17",4.8,"Tiny Aya Global","Cohere",1],["2026-02-17",30.1,"Claude Sonnet 4.6","Anthropic",0],["2026-02-19",29.7,"Gemini 3.1 Pro Preview","Google",0],["2026-02-20",10.8,"Mercury 2","Inception",0],["2026-02-24",17.7,"Qwen3.5 122B A10B","Alibaba",1],["2026-02-24",19.3,"Qwen3.5 35B A3B","Alibaba",1],["2026-02-24",22.9,"Qwen3.5 27B","Alibaba",1],["2026-02-25",5.9,"LFM2 24B A2B","Liquid AI",1],["2026-03-02",6.1,"Qwen3.5 0.8B","Alibaba",1],["2026-03-02",6.9,"Qwen3.5 2B","Alibaba",1],["2026-03-02",13.1,"Qwen3.5 4B","Alibaba",1],["2026-03-02",13.3,"Qwen3.5 9B","Alibaba",1],["2026-03-03",15.6,"Gemini 3.1 Flash-Lite","Google",0],["2026-03-05",39.0,"GPT-5.4","OpenAI",0],["2026-03-06",6.6,"Sarvam 30B","Sarvam",1],["2026-03-06",8.8,"Sarvam 105B","Sarvam",1],["2026-03-10",25.2,"Grok 4.20 0309","xAI",0],["2026-03-11",12.8,"Nemotron 3 Super 120B A12B","NVIDIA",1],["2026-03-15",26.6,"GLM-5-Turbo","Z.ai",0],["2026-03-16",4.8,"NVIDIA Nemotron 3 Nano 4B","NVIDIA",1],["2026-03-16",11.3,"Mistral Small 4","Mistral",1],["2026-03-17",20.7,"GPT-5.4 nano","OpenAI",0],["2026-03-17",24.1,"GPT-5.4 mini","OpenAI",0],["2026-03-18",22.8,"MiniMax-M2.7","MiniMax",1],["2026-03-18",28.6,"MiMo-V2-Pro","Xiaomi",0],["2026-03-19",11.7,"Nemotron Cascade 2 30B A3B","NVIDIA",1],["2026-03-19",23.9,"MiMo-V2-Omni","Xiaomi",0],["2026-03-27",21.7,"KAT Coder Pro V2","KwaiKAT",0],["2026-03-27",25.1,"MiMo-V2-Omni-0327","Xiaomi",0],["2026-03-30",12.5,"Qwen3.5 Omni Flash","Alibaba",0],["2026-03-30",20.4,"Qwen3.5 Omni Plus","Alibaba",0],["2026-04-01",10.8,"Trinity Large Thinking","Arcee AI",1],["2026-04-01",23.5,"GLM 5V Turbo","Z.ai",0],["2026-04-02",7.8,"Gemma 4 E2B","Google",1],["2026-04-02",14.7,"Gemma 4 31B","Google",1],["2026-04-02",16.7,"Gemma 4 26B A4B","Google",1],["2026-04-02",17.0,"Step 3.5 Flash 2603","StepFun",0],["2026-04-02",27.0,"Qwen3.6 Plus","Alibaba",0],["2026-04-03",8.9,"Gemma 4 E4B","Google",1],["2026-04-06",7.8,"Solar Pro 3","Upstage",0],["2026-04-07",25.7,"Grok 4.20 0309 v2","xAI",0],["2026-04-07",26.1,"GLM-5.1","Z.ai",1],["2026-04-08",31.3,"Muse Spark","Meta",0],["2026-04-09",13.2,"EXAONE 4.5 33B","LG AI Research",1],["2026-04-15",12.2,"JT-MINI","China Mobile",0],["2026-04-16",18.2,"Qwen3.6 35B A3B","Alibaba",1],["2026-04-16",40.7,"Claude Opus 4.7","Anthropic",0],["2026-04-20",27.0,"Kimi K2.6","Kimi",1],["2026-04-20",28.4,"Qwen3.6 Max Preview","Alibaba",0],["2026-04-21",9.7,"Ling 2.6 Flash","InclusionAI",1],["2026-04-22",21.4,"Qwen3.6 27B","Alibaba",1],["2026-04-22",21.8,"MiMo-V2.5","Xiaomi",1],["2026-04-22",26.0,"MiMo-V2.5-Pro","Xiaomi",1],["2026-04-23",17.0,"Ling-2.6-1T","InclusionAI",1],["2026-04-23",22.7,"Hy3-preview","Tencent",1],["2026-04-23",38.4,"GPT-5.5","OpenAI",0],["2026-04-24",24.8,"DeepSeek V4 Flash","DeepSeek",1],["2026-04-24",30.9,"DeepSeek V4 Pro","DeepSeek",1],["2026-04-29",5.9,"Granite 4.1 3B","IBM",1],["2026-04-29",6.6,"Granite 4.1 8B","IBM",1],["2026-04-29",7.4,"Granite 4.1 30B","IBM",1],["2026-04-29",10.3,"Nemotron 3 Nano Omni 30B A3B Reasoning","NVIDIA",1],["2026-04-29",14.2,"Mistral Medium 3.5","Mistral",1],["2026-04-30",24.9,"Grok 4.3","xAI",0],["2026-05-05",22.7,"GPT-5.5 Instant","OpenAI",0],["2026-05-08",16.6,"Ring-2.6-1T","InclusionAI",1],["2026-05-11",5.7,"MiniCPM-V 4.6 1.3B","OpenBMB",1],["2026-05-14",18.7,"JT-35B-Flash","China Mobile",0],["2026-05-19",29.5,"Qwen3.7 Max","Alibaba",0],["2026-05-19",33.6,"Gemini 3.5 Flash","Google",0],["2026-05-20",13.1,"Command A+","Cohere",1],["2026-05-25",8.8,"MiniCPM5-1B","OpenBMB",1],["2026-05-26",11.7,"HyperNova 60B 2605","Multiverse Computing",1],["2026-05-28",7.2,"LFM2.5-8B-A1B","Liquid AI",1],["2026-05-28",41.8,"Claude Opus 4.8","Anthropic",0],["2026-05-29",19.5,"Step 3.7 Flash","StepFun",1],["2026-06-01",25.2,"Qwen3.7 Plus","Alibaba",0],["2026-06-01",29.2,"MiniMax-M3","MiniMax",1],["2026-06-02",28.2,"Nex-N2-Pro","Nex AGI",1],["2026-06-03",14.2,"Gemma 4 12B","Google",1],["2026-06-04",22.9,"Nemotron 3 Ultra 550B A55B","NVIDIA",1],["2026-06-09",9.9,"North Mini Code","Cohere",1],["2026-06-09",49.6,"Claude Fable 5","Anthropic",0],["2026-06-10",9.5,"DiffusionGemma 26B A4B","Google",1],["2026-06-12",25.8,"Kimi K2.7 Code","Kimi",1],["2026-06-16",27.2,"Grok Build 0.1 0616","xAI",0],["2026-06-16",33.7,"GLM-5.2","Z.ai",1],["2026-06-25",26.0,"GPT-5.5 Instant","OpenAI",0],["2026-06-29",19.1,"LongCat 2.0","LongCat",1],["2026-06-30",38.2,"Claude Sonnet 5","Anthropic",0],["2026-07-06",25.3,"Hy3","Tencent",1],["2026-07-08",38.8,"Grok 4.5","xAI",0],["2026-07-09",27.3,"JT-4.1 Flash 236B A21B","China Mobile",0],["2026-07-09",33.7,"Muse Spark 1.1","Meta",0],["2026-07-09",37.3,"GPT-5.6 Luna","OpenAI",0],["2026-07-09",42.1,"GPT-5.6 Terra","OpenAI",0],["2026-07-09",47.0,"GPT-5.6 Sol","OpenAI",0],["2026-07-14",32.3,"Motif 3","Motif Technologies",0],["2026-07-15",25.0,"Inkling","Thinking Machines",1],["2026-07-16",43.6,"Kimi K3","Kimi",1],["2026-07-21",22.2,"Gemini 3.5 Flash-Lite","Google",0],["2026-07-21",34.0,"Gemini 3.6 Flash","Google",0],["2026-07-23",10.8,"G9v3-3B","AI9Stars",1],["2026-07-24",6.3,"Celeris-1","Celeris",0],["2026-07-24",26.8,"Agnes 2.5 Pro Alpha","Sapiens AI",0],["2026-07-24",50.8,"Claude Opus 5","Anthropic",0],["2026-07-30",25.7,"Inkling Small","Thinking Machines",1],["2026-07-31",34.3,"DeepSeek V4 Flash 0731","DeepSeek",1],["2026-08-03",21.8,"G9v3-39A5B","AI9Stars",1],["2026-08-03",40.2,"Qwen3.8 Max","Alibaba",0],["2026-08-04",8.4,"LFM2.5-2.6B","Liquid AI",1],["2026-08-04",20.1,"Ling 3.0 Flash","InclusionAI",1],["2026-08-05",39.6,"Muse Spark 1.2","Meta",0],["2026-08-06",11.1,"Ling 3.0 Tiny","InclusionAI",0],["2026-08-06",26.6,"Solar Pro 4","Upstage",0],["2026-08-10",17.5,"Muse Glimmer","Meta",1],["2026-08-10",27.1,"Quasar 438B","Multiverse Computing",0],["2026-08-11",12.9,"Nemotron 3.5 Lightning","NVIDIA",1],["2026-08-12",19.7,"K-EXAONE 2.0","LG AI Research",1],["2026-08-12",19.7,"K-EXAONE 2.0 0803","LG AI Research",1],["2026-08-12",21.5,"A.X-K2","SK Telecom",1],["2026-08-12",24.7,"Solar Open2 250B","Upstage",1],["2026-08-12",33.6,"Motif 3","Motif Technologies",1],["2026-08-12",39.9,"Qwen3.8 2.4T A95B","Alibaba",1],["2026-08-12",44.3,"Grok 4.6","xAI",0],["2026-08-13",36.0,"DeepSeek V4 Pro 0813","DeepSeek",1],["2026-08-13",39.6,"Gemini 3.7 Flash","Google",0],["2026-08-14",33.7,"Qwen3.8 27B","Alibaba",1],["2026-08-18",44.8,"GLM-5.3","Z.ai",0],["2026-08-21",34.8,"DeepSeek V4 Flash Vision","DeepSeek",0],["2026-08-25",9.1,"Granite 4.2 3B","IBM",1],["2026-08-25",11.1,"Granite 4.2 8B","IBM",1],["2026-08-25",12.7,"Granite 4.2 30B","IBM",1],["2026-08-26",35.2,"Agnes 2.5 Pro Beta","Sapiens AI",0],["2026-08-26",39.8,"Qwen3.8-Flash-Next","Alibaba",1],["2026-08-26",41.8,"GLM-5.3-Flash","Z.ai",1],["2026-08-30",26.4,"Apodex 1.1","Apodex",0],["2026-09-01",53.4,"Claude Fable 5.1","Anthropic",0],["2026-09-02",40.9,"Gemini 3.8 Flash","Google",0],["2026-09-02",48.1,"Muse Spark 1.3","Meta",0],["2026-09-03",3.0,"K2 Horizon 0.9B","Institute of Foundation Models",1],["2026-09-03",15.6,"K2 Horizon 3.7B","Institute of Foundation Models",1],["2026-09-03",20.6,"K2 Horizon 7B","Institute of Foundation Models",1],["2026-09-03",25.3,"K2 Horizon MoVA 36B A4B","Institute of Foundation Models",1],["2026-09-03",30.5,"K2 Horizon 375B A23B","MBZUAI Institute of Foundation Models",1],["2026-09-03",52.7,"GPT-6 Astra","OpenAI",0],["2026-09-07",12.5,"MiniCPM5-2B","OpenBMB",1],["2026-09-08",12.3,"Mercury 2.5","Inception",0],["2026-09-10",24.6,"Ling-3.0-flash-VL","InclusionAI",1],["2026-09-10",39.5,"DeepSeek V4.1 Flash","DeepSeek",1],["2026-09-11",22.6,"Ling-3.0-flash-Fin","InclusionAI",1],["2026-09-11",35.5,"Agnes 3.0 Flash","Sapiens AI",0],["2026-09-18",43.7,"Step 5 Preview","StepFun",0],["2026-09-21",37.9,"MiMo-V2.6-Flash","Xiaomi",1],["2026-09-21",46.3,"MiMo-V2.6-Pro","Xiaomi",1],["2026-09-21",46.4,"Grok 4.7","xAI",0],["2026-09-22",24.1,"Solar Mini 4","Upstage",0],["2026-09-22",38.1,"GPT-6 Luna","OpenAI",0],["2026-09-22",47.6,"GPT-6 Sol","OpenAI",0],["2026-09-22",57.6,"Claude Opus 5.5","Anthropic",0],["2026-09-28",56.0,"Claude Sonnet 5.5","Anthropic",0],["2026-09-29",51.8,"GPT-6.1 Sol","OpenAI",0],["2026-09-30",52.6,"Gemini 4 Argon","Google",0],["2026-10-01",41.1,"Ling 3.1 Flash","InclusionAI",0],["2026-10-06",38.4,"Mistral Large 4","Mistral",1],["2026-10-07",43.4,"Claude Haiku 5.5","Anthropic",0],["2026-10-12",52.4,"Muse Wonder","Meta",0],["2026-10-12",55.8,"Muse Wonder Full","Meta",0],["2026-10-15",21.4,"Nemotron 3.5 Bolt 74B-A9B","NVIDIA",1],["2026-10-15",26.5,"Nemotron 3.5 Super VL","NVIDIA",1],["2026-10-15",38.9,"Muse Spark Open","Meta",1],["2026-10-16",30.3,"Beam 1.0","Reflection",1],["2026-10-17",45.1,"DeepSeek V4.1 Flash 1017","DeepSeek",1],["2026-10-19",42.7,"MiniMax-M3.1-Flash","MiniMax",0],["2026-10-23",55.1,"Kimi K3.1 Pro","Kimi",1]];
-  const INTEL_COLORS = {"Anthropic":"#d97757","OpenAI":"#10a37f","Google":"#4285F4","xAI":"#1da1f2",
-    "Meta":"#0668E1","DeepSeek":"#ef4444","Alibaba":"#7C3AED","Moonshot":"#14B8A6","Z.ai":"#BE185D",
-    "MiniMax":"#C77DFF","Mistral":"#fa8005","ByteDance":"#22D3EE","Microsoft":"#F25022",
-    "Amazon":"#ff9900","NVIDIA":"#76b900"};
   let intelChart = null;
+  function renderIntel51() {
+    const kutu = document.getElementById("intel51");
+    if (!kutu) return;
+    const L = labels[state.lang], en = state.lang === "en";
+    const g = intel51.t.split("-");
+    const t = en ? g[2] + "/" + g[1] + "/" + g[0] : g[2] + "." + g[1] + "." + g[0];
+    document.getElementById("desc-intel").innerHTML = L.desc_intel.replace("{n}", intel51.d.length).replace("{t}", t);
+    const yalniz = document.getElementById("intel-acik").checked === true;
+    const v = intel51.d.filter(r => !yalniz || r[3]);
+    const tepe = intel51.d[0][2];
+    document.getElementById("intel-count").textContent = v.length + " / " + intel51.d.length + " model" + (en ? "s" : "");
+    kutu.innerHTML = v.map(r => {
+      const p = r[2].toFixed(1);
+      return '<div class="i51-r"><span class="i51-ad">' + r[0] + '</span><span class="i51-c"><span class="i51-b' + (r[3] ? " ac" : "") +
+        '" style="width:' + (r[2] / tepe * 68).toFixed(1) + '%;background:' + (INTEL_COLORS[r[1]] || "#8b949e") + '"></span><span class="i51-p">' +
+        (en ? p : p.replace(".", ",")) + '</span><span class="i51-s">' + r[1] + '</span></span></div>';
+    }).join("");
+  }
   function renderIntelChart() {
     const cv = document.getElementById("intelChart");
     if (!cv || typeof Chart === "undefined") return;
@@ -1226,7 +1282,7 @@
       }
     });
   }
-  function ensureIntel(){ if(loadedIntel) return; loadedIntel=true; requestAnimationFrame(function(){requestAnimationFrame(function(){renderIntelChart();});}); }
+  function ensureIntel(){ if(loadedIntel) return; loadedIntel=true; requestAnimationFrame(function(){requestAnimationFrame(function(){if(document.getElementById("intel-arsiv").open) renderIntelChart();});}); }
 
 
   // === GORSEL / VIDEO ELO (Artificial Analysis Arena) ===
@@ -1413,7 +1469,7 @@
     if (loadedVending) {
       requestAnimationFrame(() => requestAnimationFrame(renderVendingChart));
     }
-    if (loadedIntel) {
+    if (loadedIntel && document.getElementById("intel-arsiv").open) {
       requestAnimationFrame(() => requestAnimationFrame(renderIntelChart));
     }
     if (loadedImgElo) {
@@ -1606,7 +1662,7 @@
   var _spyRAF=false;
   function updateSpy(){
     _spyRAF=false;
-    var cats=["llm","image","video","hardware","compare","vending"];
+    var cats=["llm","image","video","hardware","compare","intel","imgelo","videlo","vending","open"];
     var navH=document.querySelector(".category-tabs").offsetHeight + 24;
     var cur=cats[0];
     for(var i=0;i<cats.length;i++){
@@ -1619,7 +1675,7 @@
 
   function gotoHash(){
     var h=(location.hash||"").replace("#","");
-    var cats=["llm","image","video","hardware","compare","vending","open"];
+    var cats=["llm","image","video","hardware","compare","intel","imgelo","videlo","vending","open"];
     if(cats.indexOf(h)<0) return;
     var go=function(){ var el=document.getElementById("pane-"+h); if(el) el.scrollIntoView(); setActiveTab(h); };
     if(h==="compare"){ ensureCompare().then(function(){ setTimeout(go,80); }); }

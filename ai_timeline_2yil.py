@@ -220,6 +220,7 @@ data = [
     ("GLM-5.2", "Z.ai", "2026-06-13", False),
     ("GLM-5.3", "Z.ai", "2026-08-14", True),
     ("GLM-5.3-Flash", "Z.ai", "2026-08-26", False),
+    ("GLM-5.4", "Z.ai", "2026-11-23", False),
 
     # Kimi (Moonshot AI)
     ("Kimi Chat", "Kimi", "2023-10-09", True),
@@ -504,6 +505,7 @@ short_labels = {
     "GLM-5.2":          "5.2",
     "GLM-5.3":          "5.3",
     "GLM-5.3-Flash":    "5.3 Flash",
+    "GLM-5.4":          "5.4",
 
     # Kimi
     "Kimi Chat":        "Chat",
@@ -921,6 +923,7 @@ company_overrides = {
     ("MiniMax", "M2.7"):        (0, -55),
     ("ByteDance", "Seed 2.0"):  (0, -55),
     ("Z.ai", "5.1"):            (0, 55),
+    ("Z.ai", "5.4"):            (0, -55),
     ("Ai2", "Olmo 3"):          (0, 55),
     ("Ai2", "Molmo 2"):         (0, -55),
     ("Kimi", "K2.6"):           (0, -55),
