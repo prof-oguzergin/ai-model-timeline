@@ -231,6 +231,7 @@ data = [
     ("Kimi K2.7 Code", "Kimi", "2026-06-12", False),
     ("Kimi K3", "Kimi", "2026-07-16", True),
     ("Kimi K3.1 Pro", "Kimi", "2026-10-23", False),
+    ("Kimi K3.2 Flash", "Kimi", "2026-12-22", False),
 
     # MiniMax
     ("MiniMax-Text-01", "MiniMax", "2025-01-15", True),
@@ -512,6 +513,7 @@ short_labels = {
     "Kimi K2.7 Code":   "K2.7 Code",
     "Kimi K3":          "K3",
     "Kimi K3.1 Pro":    "K3.1 Pro",
+    "Kimi K3.2 Flash":  "K3.2 Flash",
 
     # MiniMax
     "MiniMax-Text-01":  "Text-01",
@@ -715,7 +717,7 @@ y_max = y_positions[company_order[0]] + 2.8
 
 # Shading starts at the first model date, extends to match x-axis limit (Jun 2026)
 shade_left = mdates.date2num(df["Date"].min() - pd.Timedelta(days=15))
-shade_right = mdates.date2num(df["Date"].max() + pd.Timedelta(days=44))
+shade_right = mdates.date2num(df["Date"].max() + pd.Timedelta(days=43))
 shade_width = shade_right - shade_left
 
 # Closed source: warm red/purple tint
@@ -922,6 +924,7 @@ company_overrides = {
     ("Kimi", "K2.6"):           (0, -55),
     ("Kimi", "K2.7 Code"):     (0, -55),
     ("Kimi", "K3"):             (0, 55),
+    ("Kimi", "K3.2 Flash"):     (0, 55),
     ("Qwen", "3.8-2.4T"):        (110, 55),
 }
 
@@ -1132,7 +1135,7 @@ _TR_AY_KISA = {1:'Oca', 2:'Şub', 3:'Mar', 4:'Nis', 5:'May', 6:'Haz',
 ax.xaxis.set_major_formatter(plt.FuncFormatter(
     lambda x, pos: f"{_TR_AY_KISA[mdates.num2date(x).month]} {mdates.num2date(x).year}"
 ))
-ax.set_xlim(mdates.date2num(pd.Timestamp("2022-11-01")), mdates.date2num(df["Date"].max() + pd.Timedelta(days=44)))
+ax.set_xlim(mdates.date2num(pd.Timestamp("2022-11-01")), mdates.date2num(df["Date"].max() + pd.Timedelta(days=43)))
 plt.xticks(rotation=45, fontsize=22, color="#8b949e")
 
 # Grid
