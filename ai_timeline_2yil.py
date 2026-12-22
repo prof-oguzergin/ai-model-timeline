@@ -93,6 +93,8 @@ data = [
     ("Claude Sonnet 5.5", "Anthropic", "2026-09-28", False),
     ("Claude Haiku 5.5", "Anthropic", "2026-10-07", False),
     ("Claude Fable 5.2", "Anthropic", "2026-11-09", True),
+    ("Claude Opus 5.6", "Anthropic", "2026-12-21", True),
+    ("Claude Sonnet 5.6", "Anthropic", "2026-12-21", False),
 
     # xAI
     ("Grok-1", "xAI", "2023-11-04", True),
@@ -395,6 +397,8 @@ short_labels = {
     "Claude Fable 5":       "Fable 5",
     "Claude Fable 5.1":     "Fable 5.1",
     "Claude Fable 5.2":     "Fable 5.2",
+    "Claude Opus 5.6":      "Opus 5.6",
+    "Claude Sonnet 5.6":    "Sonnet 5.6",
     "Claude Mythos Preview": "Mythos Preview",
     "Claude Opus 5.5":      "Opus 5.5",
     "Claude Sonnet 5.5":    "Sonnet 5.5",
@@ -833,6 +837,9 @@ company_overrides = {
     ("Meta Muse", "Wonder Full"): (0, -55),
     ("Meta Muse", "Ember 1.1"): (0, 55),
     ("Anthropic", "Haiku 5.5"): (0, 55),
+    # 21 Aralik: iki model ayni gun; altta 5.5 ile Fable 5.2 yan yana, Sonnet 5.6 ikinci kata indi
+    ("Anthropic", "Opus 5.6"): (0, 55),
+    ("Anthropic", "Sonnet 5.6"): (0, -55),
     # Google satiri alt/ust donusumlu (3.5 alt, 3.6 ust, 3.7 alt, 3.8 ust)
     ("Google", "4 Argon"):  (0, -55),
     ("Google", "4 Carbon"): (0, -55),
