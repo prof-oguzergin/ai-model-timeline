@@ -6,7 +6,7 @@ Kullanim (depo kokunden):
   python -X utf8 _kod/ii51_uret.py lb.html 2026-12-22
 Yaptigi: her modelin en yuksek puanli ayarini alir, _kod/ii51_data.json yazar,
 index.html'deki `const intel51 = ...` satirini ve PNG'leri yeniler,
-sonra ii_zaman_uret.py ile zaman grafiginin PNG'lerini cizer.
+Zaman grafigi AYRI: _kod/ii_ilerleme_uret.py (AA Progress Index); ikisini birlikte yenile.
 ASSET_V ayrica artirilir. AA surum degistirirse (v5.2 ...) betik durur:
 eski seri arsivlenir, olcekler karistirilmaz.
 Eski v4.3 merdiveni arsivdir: intelligence_index*.py + intelData; dokunulmaz.
@@ -60,7 +60,7 @@ sade = lambda x: re.sub(r'[^a-z0-9.]', '', x.lower())
 EK_TARIH = {'SubQ Savant 1.5': '2026-12-21',   # AA model sayfasi
             'Solar Mini 4.5': '2026-12-03'}    # Upstage degisiklik gunlugu
 TAR = {}
-for r in json.loads(re.search(r'const intelData = (\[\[.*?\]\]);', open('index.html', encoding='utf-8').read(), re.S).group(1)):
+for r in json.load(open('_kod/ii_data_open.json', encoding='utf-8')):
     TAR[sade(r[2])] = r[0]
 for m in re.finditer(r'"ad": "([^"]+)",\s*"sir": "[^"]*",\s*"t": "([\d-]+)"', open('_kod/acik_modeller_kaynak.json', encoding='utf-8').read()):
     TAR[sade(m[1])] = m[2]
@@ -114,6 +114,3 @@ for i, (ad, sir, ii, ac, _t) in enumerate(V[:12]):
 ax.set_ylim(11.6, -.6); ax.set_xlim(0, V[0][2] + 9)
 f.savefig('onizleme-intel.png', dpi=100, facecolor='#0d1117'); plt.close(f)
 print(len(V), 'model;', V[:3])
-
-import subprocess
-subprocess.run([sys.executable, '-X', 'utf8', '_kod/ii_zaman_uret.py'], check=True)
