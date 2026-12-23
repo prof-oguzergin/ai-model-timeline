@@ -9,14 +9,14 @@ Kullanim:  python _kod/elo_v21_uret.py
 """
 import json, re, ast, os, sys, datetime
 sys.stdout.reconfigure(encoding='utf-8')
-BASE = r'G:/My Drive/Claude Code/YZ Model Zaman Cizelgesi'
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCR = os.path.dirname(os.path.abspath(__file__))   # _kod: ham AA goruntuleri burada
 AY = {m: i + 1 for i, m in enumerate(
     ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'])}
 
 URETICI = {'ByteDance Seed': 'ByteDance', 'Bytedance': 'ByteDance', 'SpaceXAI': 'xAI',
            'KlingAI': 'Kling', 'Black Forest Labs': 'FLUX', 'Luma Labs': 'Luma',
-           'Microsoft AI': 'Microsoft', 'Z AI': 'Z.ai', 'Pika Art': 'Pika',
+           'Microsoft AI': 'Microsoft', 'Z AI': 'Z.ai', 'Pika Art': 'Pika', 'InclusionAI': 'Ant Group',
            'Utopai Studios': 'Utopai', 'Leonardo.Ai': 'Leonardo.Ai'}
 
 # cizelgemizdeki bilinen kesin tarihler (AA yalniz ay veriyor)
@@ -57,7 +57,7 @@ def uret(kaynak_json, sablon, cikis, eski_dosya, L_tr, L_en, png_tr, png_en):
     for v in ham:
         if v['elo'] is None:
             continue
-        veri.append([tarih_bul(v['model'], v['cikis'], eski), float(v['elo']),
+        veri.append([v.get('tarih') or tarih_bul(v['model'], v['cikis'], eski), float(v['elo']),
                      v['model'], URETICI.get(v['uretici'], v['uretici'])])
     veri.sort(key=lambda r: (r[0], r[1]))
     blok = 'DATA = [\n' + ',\n'.join(json.dumps(r, ensure_ascii=False) for r in veri) + '\n]'
@@ -67,6 +67,9 @@ def uret(kaynak_json, sablon, cikis, eski_dosya, L_tr, L_en, png_tr, png_en):
     s = s[:i] + blok + s[j:]
     for hedef, L, png, eski_png in [(cikis[0], L_tr, png_tr, eski_dosya.replace('.py', '.png')),
                                     (cikis[1], L_en, png_en, None)]:
+        s = open(os.path.join(BASE, hedef), encoding='utf-8').read()   # TR ve EN kendi dosyasindan
+        i = s.index('DATA = ['); j = s.index('\nL = ', i)
+        s = s[:i] + blok + s[j:]
         m = re.search(r'^L = \{.*?\}$', s, flags=re.M | re.S)
         t = s[:m.start()] + 'L = ' + repr(L) + s[m.end():]
         t = re.sub(r'plt\.savefig\("[^"]+"', lambda _m: 'plt.savefig("%s"' % png, t)
@@ -80,32 +83,32 @@ def uret(kaynak_json, sablon, cikis, eski_dosya, L_tr, L_en, png_tr, png_en):
 
 
 SUB = ('{n} modelin körlemesine insan oylamasıyla Elo puanı ({lo} – {hi})  ·  '
-       'sarı merdiven: o güne kadarki en iyi  ·  ölçek: %s, 10 Kasım 2026 görüntüsü')
+       'sarı merdiven: o güne kadarki en iyi  ·  ölçek: %s, 23 Aralık 2026 görüntüsü')
 SUB_EN = ('Elo from blind human votes for {n} models ({lo} – {hi})  ·  '
-          'yellow staircase: best at each point in time  ·  scale: %s, snapshot of 10 November 2026')
+          'yellow staircase: best at each point in time  ·  scale: %s, snapshot of 23 December 2026')
 BUY = '{a:.0f} → {b:.0f}\n(+{d:.0f} puan)'
 BUY_EN = '{a:.0f} → {b:.0f}\n(+{d:.0f} points)'
 
 n_v, _ = uret(
-    'aa_video.json', 'video_elo_tr.py', ('video_elo_v21_tr.py', 'video_elo_v21.py'), 'video_elo_tr.py',
+    'aa_video.json', 'video_elo_v21_tr.py', ('video_elo_v21_tr.py', 'video_elo_v21.py'), 'video_elo_tr.py',
     {'ylabel': 'Video Kalite Elo (AA-Video-T2V v2.1)',
-     'title': 'Video Üretme Modellerinin Başarımı — Yeni Ölçek',
+     'title': 'Video Üretme Modellerinin Başarımı (Yeni Ölçek)',
      'sub': SUB % 'AA-Video-T2V v2.1', 'growth': BUY, 'cloud': 'diğer ölçülen modeller',
      'credit': 'Kaynak: artificialanalysis.ai (Video Arena, v2.1)  ·  Derleyen: Prof. Dr. Oğuz Ergin'},
     {'ylabel': 'Video Quality Elo (AA-Video-T2V v2.1)',
-     'title': 'Video Generation Capability — New Scale',
+     'title': 'Video Generation Capability (New Scale)',
      'sub': SUB_EN % 'AA-Video-T2V v2.1', 'growth': BUY_EN, 'cloud': 'other measured models',
      'credit': 'Source: artificialanalysis.ai (Video Arena, v2.1)  ·  Compiled by Prof. Dr. Oğuz Ergin'},
     'video_elo_v21_tr.png', 'video_elo_v21.png')
 
 n_i, _ = uret(
-    'aa_image.json', 'image_elo_tr.py', ('image_elo_v21_tr.py', 'image_elo_v21.py'), 'image_elo_tr.py',
+    'aa_image.json', 'image_elo_v21_tr.py', ('image_elo_v21_tr.py', 'image_elo_v21.py'), 'image_elo_tr.py',
     {'ylabel': 'Görsel Kalite Elo (AA-Image-T2I v2.1)',
-     'title': 'Görsel Üretme Modellerinin Başarımı — Yeni Ölçek',
+     'title': 'Görsel Üretme Modellerinin Başarımı (Yeni Ölçek)',
      'sub': SUB % 'AA-Image-T2I v2.1', 'growth': BUY, 'cloud': 'diğer ölçülen modeller',
      'credit': 'Kaynak: artificialanalysis.ai (Image Arena, v2.1)  ·  Derleyen: Prof. Dr. Oğuz Ergin'},
     {'ylabel': 'Image Quality Elo (AA-Image-T2I v2.1)',
-     'title': 'Image Generation Capability — New Scale',
+     'title': 'Image Generation Capability (New Scale)',
      'sub': SUB_EN % 'AA-Image-T2I v2.1', 'growth': BUY_EN, 'cloud': 'other measured models',
      'credit': 'Source: artificialanalysis.ai (Image Arena, v2.1)  ·  Compiled by Prof. Dr. Oğuz Ergin'},
     'image_elo_v21_tr.png', 'image_elo_v21.png')

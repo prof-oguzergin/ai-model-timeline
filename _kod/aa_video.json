@@ -1,99 +1,187 @@
 [
  {
-  "model": "Wan 3.0",
+  "model": "Kling 4.5 Preview",
+  "uretici": "KlingAI",
+  "elo": 1269,
+  "tarih": "2026-12-14"
+ },
+ {
+  "model": "Muse Video 2 (720p)",
+  "uretici": "Meta",
+  "elo": 1262,
+  "tarih": "2026-12-16"
+ },
+ {
+  "model": "PixVerse V7",
+  "uretici": "PixVerse",
+  "elo": 1208,
+  "tarih": "2026-12-15"
+ },
+ {
+  "model": "HappyWan",
   "uretici": "Alibaba",
-  "elo": 1175,
-  "cikis": "Aug 2026"
+  "elo": 1197,
+  "tarih": "2026-12-07"
+ },
+ {
+  "model": "Agnes Video 3.0 Preview",
+  "uretici": "Sapiens AI",
+  "elo": 1174,
+  "tarih": "2026-12-08"
  },
  {
   "model": "Utopai X",
   "uretici": "Utopai Studios",
-  "elo": 1168,
+  "elo": 1172,
+  "tarih": "2026-09-30",
   "cikis": "Sep 2026"
+ },
+ {
+  "model": "Wan 3.0",
+  "uretici": "Alibaba",
+  "elo": 1168,
+  "tarih": "2026-08-19",
+  "cikis": "Aug 2026"
  },
  {
   "model": "MiniMax H3 (768p)",
   "uretici": "MiniMax",
-  "elo": 1161,
+  "elo": 1162,
+  "tarih": "2026-07-30",
   "cikis": "Jul 2026"
+ },
+ {
+  "model": "Hyperflow H3",
+  "uretici": "Video Rebirth",
+  "elo": 1157,
+  "tarih": "2026-09-17"
  },
  {
   "model": "Dreamina Seedance 2.5",
   "uretici": "ByteDance Seed",
-  "elo": 1155,
+  "elo": 1152,
+  "tarih": "2026-07-31",
   "cikis": "Jul 2026"
  },
  {
   "model": "FLUX 3 Max",
   "uretici": "Fal",
-  "elo": 1155,
+  "elo": 1150,
+  "tarih": "2026-10-19",
   "cikis": "Oct 2026"
  },
  {
-  "model": "HeyGen Video 1",
-  "uretici": "HeyGen",
-  "elo": 1153,
-  "cikis": "Oct 2026"
+  "model": "Gemini Omni Flash 1.2",
+  "uretici": "Google",
+  "elo": 1149,
+  "tarih": "2026-11-05"
+ },
+ {
+  "model": "MAGI-2",
+  "uretici": "Sand.ai",
+  "elo": 1149,
+  "tarih": "2026-11-24"
  },
  {
   "model": "MiniMax H3 Max",
   "uretici": "Fal",
-  "elo": 1147,
+  "elo": 1149,
+  "tarih": "2026-08-26",
   "cikis": "Aug 2026"
  },
  {
-  "model": "SkyReels V4",
-  "uretici": "Skywork AI",
-  "elo": 1138,
+  "model": "HeyGen Video 1",
+  "uretici": "HeyGen",
+  "elo": 1146,
+  "tarih": "2026-10-13",
+  "cikis": "Oct 2026"
+ },
+ {
+  "model": "Kling 4.0",
+  "uretici": "KlingAI",
+  "elo": 1143,
+  "tarih": "2026-10-15"
+ },
+ {
+  "model": "Dreamina Seedance 2.0",
+  "uretici": "ByteDance Seed",
+  "elo": 1136,
+  "tarih": "2026-03-18",
   "cikis": "Mar 2026"
  },
  {
   "model": "FLUX 3",
   "uretici": "Black Forest Labs",
-  "elo": 1138,
+  "elo": 1135,
+  "tarih": "2026-07-23",
   "cikis": "Jul 2026"
  },
  {
-  "model": "Dreamina Seedance 2.0",
-  "uretici": "ByteDance Seed",
-  "elo": 1137,
+  "model": "SkyReels V4",
+  "uretici": "Skywork AI",
+  "elo": 1134,
+  "tarih": "2026-03-18",
   "cikis": "Mar 2026"
  },
  {
   "model": "P-Video-2-Pro",
   "uretici": "Pruna AI",
-  "elo": 1129,
+  "elo": 1124,
+  "tarih": "2026-09-17",
   "cikis": "Sep 2026"
  },
  {
   "model": "Gemini Omni Flash 1.1",
   "uretici": "Google",
-  "elo": 1128,
+  "elo": 1119,
+  "tarih": "2026-08-28",
   "cikis": "Aug 2026"
  },
  {
   "model": "Pika H3 Flex",
   "uretici": "Pika Art",
-  "elo": 1125,
+  "elo": 1119,
+  "tarih": "2026-10-29",
   "cikis": "Oct 2026"
+ },
+ {
+  "model": "Dreamina Seedance 2.5 Flash (720p)",
+  "uretici": "ByteDance Seed",
+  "elo": 1117,
+  "tarih": "2026-11-12"
+ },
+ {
+  "model": "FLUX 3.1 (Quality)",
+  "uretici": "Black Forest Labs",
+  "elo": 1097,
+  "tarih": "2026-12-09"
  },
  {
   "model": "Agnes-Video-2.5",
   "uretici": "Sapiens AI",
-  "elo": 1064,
+  "elo": 1068,
+  "tarih": "2026-08-22",
   "cikis": "Aug 2026"
  },
  {
   "model": "Grok Imagine Video 1.5",
   "uretici": "SpaceXAI",
-  "elo": 1056,
+  "elo": 1049,
+  "tarih": "2026-05-30",
   "cikis": "May 2026"
  },
  {
   "model": "HappyHorse-1.1",
   "uretici": "Alibaba-ATH",
-  "elo": 1049,
+  "elo": 1044,
+  "tarih": "2026-06-22",
   "cikis": "Jun 2026"
+ },
+ {
+  "model": "PixVerse V6 Max",
+  "uretici": "PixVerse",
+  "elo": 1043,
+  "tarih": "2026-10-22"
  },
  {
   "model": "MAGI-2 Preview",
@@ -104,97 +192,113 @@
  {
   "model": "Wan2.7-260612",
   "uretici": "Alibaba",
-  "elo": 1037,
+  "elo": 1031,
+  "tarih": "2026-06-12",
   "cikis": "Jun 2026"
  },
  {
   "model": "HappyHorse-1.0",
   "uretici": "Alibaba-ATH",
-  "elo": 1032,
+  "elo": 1029,
+  "tarih": "2026-04-07",
   "cikis": "Apr 2026"
  },
  {
   "model": "Kling 3.0 Omni 1080p (Pro)",
   "uretici": "KlingAI",
-  "elo": 1021,
+  "elo": 1012,
+  "tarih": "2026-02-04",
   "cikis": "Feb 2026"
  },
  {
   "model": "Kling 3.0 1080p (Pro)",
   "uretici": "KlingAI",
   "elo": 1000,
+  "tarih": "2026-02-04",
   "cikis": "Feb 2026"
  },
  {
   "model": "Grok Imagine Video 1.5 Lite",
   "uretici": "SpaceXAI",
-  "elo": 989,
+  "elo": 987,
+  "tarih": "2026-08-26",
   "cikis": "Aug 2026"
  },
  {
   "model": "PixVerse V6",
   "uretici": "PixVerse",
-  "elo": 981,
+  "elo": 973,
+  "tarih": "2026-03-23",
   "cikis": "Mar 2026"
  },
  {
   "model": "Veo 3.1",
   "uretici": "Google",
-  "elo": 965,
+  "elo": 962,
+  "tarih": "2026-01-30",
   "cikis": "Jan 2026"
  },
  {
   "model": "Veo 3.1 Fast",
   "uretici": "Google",
-  "elo": 956,
+  "elo": 950,
+  "tarih": "2026-01-30",
   "cikis": "Jan 2026"
  },
  {
   "model": "Veo 3.1 Lite",
   "uretici": "Google",
-  "elo": 949,
+  "elo": 950,
+  "tarih": "2026-03-31",
   "cikis": "Mar 2026"
  },
  {
   "model": "LTX-2.5 Fast",
   "uretici": "Lightricks",
-  "elo": 943,
+  "elo": 933,
+  "tarih": "2026-08-11",
   "cikis": "Aug 2026"
  },
  {
   "model": "LTX-2.5 Pro",
   "uretici": "Lightricks",
-  "elo": 939,
+  "elo": 931,
+  "tarih": "2026-08-11",
   "cikis": "Aug 2026"
  },
  {
   "model": "Vidu Q3 Pro",
   "uretici": "Vidu",
-  "elo": 939,
+  "elo": 928,
+  "tarih": "2026-01-30",
   "cikis": "Jan 2026"
  },
  {
   "model": "Vidu Q3 Turbo",
   "uretici": "Vidu",
-  "elo": 910,
+  "elo": 900,
+  "tarih": "2026-02-09",
   "cikis": "Feb 2026"
  },
  {
   "model": "LTX-2.3 Pro",
   "uretici": "Lightricks",
-  "elo": 884,
+  "elo": 878,
+  "tarih": "2026-03-05",
   "cikis": "Mar 2026"
  },
  {
   "model": "LTX-2.3 Fast",
   "uretici": "Lightricks",
-  "elo": 841,
+  "elo": 828,
+  "tarih": "2026-03-05",
   "cikis": "Mar 2026"
  },
  {
   "model": "Boreal",
   "uretici": "Creatify",
-  "elo": 828,
+  "elo": 824,
+  "tarih": "2026-09-15",
   "cikis": "Sep 2026"
  }
 ]

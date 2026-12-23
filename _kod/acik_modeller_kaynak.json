@@ -286,6 +286,32 @@
   }
  },
  {
+  "s": "glm-5-4",
+  "ad": "GLM-5.4",
+  "sir": "Z.ai",
+  "t": "2026-11-23",
+  "p": 754,
+  "a": 40,
+  "bf16": 1508,
+  "q4": 414.7,
+  "i502": null,
+  "i51": 37.2,
+  "ctx": 1000000,
+  "lis": "GLM-5.4 (özel)",
+  "fmt": "MXFP8",
+  "dip": null,
+  "hf": "zai-org/GLM-5.4",
+  "kaynak": {
+   "endeks_v502": "https://artificialanalysis.ai/leaderboards/models (17 Ara 2026 görüntüsü, varyant: -)",
+   "endeks_v51": "https://artificialanalysis.ai/leaderboards/models (19 Ara 2026, varyant: GLM-5.4 (Max))",
+   "tarih": "z.ai/blog/glm-5.4 (agirliklar 23 Ara 2026) https://artificialanalysis.ai/models/glm-5-4",
+   "parametre": "https://huggingface.co/zai-org/GLM-5.4 ; HF safetensors toplami 753,99B; etkin 40B: AA model sayfasi, config.json (256 uzmandan 8) ile uyumlu, kartta yazmiyor",
+   "lisans": "https://huggingface.co/zai-org/GLM-5.4 ; depo LICENSE: GLM-5.4 License",
+   "baglam": "AA contextWindowTokens",
+   "bicim": "https://huggingface.co/zai-org/GLM-5.4/blob/main/config.json quantization_config"
+  }
+ },
+ {
   "s": "gpt-oss-120b",
   "ad": "gpt-oss-120b",
   "sir": "OpenAI",

@@ -195,7 +195,7 @@ data = [
     ("Qwen3.8-Max", "Qwen", "2026-08-03", True),
     ("Qwen3.8-2.4T", "Qwen", "2026-08-12", True),
     ("Qwen3.8-Flash-Next", "Qwen", "2026-08-26", False),
-    ("Qwen4-Max", "Qwen", "2026-11-11", True),
+    ("Qwen4-Max", "Qwen", "2026-11-16", True),
 
     # DeepSeek
     ("DeepSeek Coder", "DeepSeek", "2023-11-02", True),

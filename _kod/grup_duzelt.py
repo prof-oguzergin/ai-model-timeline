@@ -17,6 +17,7 @@ BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 # sutun oneki -> marka bandi (sira onemli: uzun onek once)
 MARKA = [
+    ('haiku', 'ANTHROPIC'), ('fable', 'ANTHROPIC'),
     ('opus55', 'ANTHROPIC'), ('fable51', 'ANTHROPIC'), ('mythospre', 'ANTHROPIC'),
     ('mythos', 'ANTHROPIC'), ('opus', 'ANTHROPIC'), ('sonnet', 'ANTHROPIC'),
     ('gpt', 'OPENAI'),

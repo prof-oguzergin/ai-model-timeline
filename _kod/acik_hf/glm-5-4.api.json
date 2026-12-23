@@ -1,0 +1,1 @@
+{"id": "zai-org/GLM-5.4", "createdAt": "2026-12-01T12:44:53.000Z", "license": "other", "license_name": null, "license_link": null, "safetensors": {"parameters": {"BF16": 2759649282, "F8_E4M3": 751226191872, "F32": 19456}, "total": 753985860610, "totalFileSize": 780251820498}}

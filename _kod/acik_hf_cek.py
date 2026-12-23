@@ -17,6 +17,7 @@ HF = {  # AA release slug -> HF deposu (elle secildi, 19 Ara 2026)
  'mimo-v2-6-pro': 'XiaomiMiMo/MiMo-V2.6-Pro-RL',
  'minimax-m3-1-flash': 'MiniMaxAI/MiniMax-M3.1-Flash',
  'qwen3-8-flash-next': 'Qwen/Qwen3.8-Flash-Next',
+ 'glm-5-4': 'zai-org/GLM-5.4',
  'glm-5-3-flash': 'zai-org/GLM-5.3-Flash',
  'mimo-v2-6-flash': 'XiaomiMiMo/MiMo-V2.6-Flash-RL',
  'mistral-large-4': 'mistralai/Mistral-Large-4-1T-A52B',

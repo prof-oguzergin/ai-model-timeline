@@ -16,6 +16,21 @@ import os
 
 # (Model name, company, release date, final balance $)
 leaderboard = [
+    ("Gemini 4 Neon", "Google", "2026-11-18", 16843.41),
+    ("Gemini 4 Carbon", "Google", "2026-10-28", 16484.21),
+    ("Gemini 4 Hydrogen", "Google", "2026-11-12", 14549.49),
+    ("GPT-6 Sol", "OpenAI", "2026-09-22", 14427.85),
+    ("Gemini 4 Argon", "Google", "2026-09-30", 13718.16),
+    ("GPT-6.1 Sol", "OpenAI", "2026-09-29", 12860.61),
+    ("Muse Wonder Full", "Meta", "2026-10-12", 12291.56),
+    ("Claude Sonnet 5.5", "Anthropic", "2026-09-28", 11165.28),
+    ("Grok 4.7", "xAI", "2026-09-21", 10536.83),
+    ("Claude Fable 5.2", "Anthropic", "2026-11-09", 9628.48),
+    ("Muse Wonder", "Meta", "2026-10-12", 9432.18),
+    ("Claude Opus 5.5", "Anthropic", "2026-09-22", 9235.25),
+    ("GPT-6.1 Terra", "OpenAI", "2026-10-26", 9107.46),
+    ("Gemini 3.8 Flash", "Google", "2026-09-02", 5093.79),
+    ("Claude Haiku 5.5", "Anthropic", "2026-10-07", 3602.46),
     ("GPT-6 Astra",                 "OpenAI",    "2026-09-03", 15514.70),
     ("Claude Opus 5",                "Anthropic", "2026-07-24", 11181.87),
     ("Claude Opus 4.7",              "Anthropic", "2026-04-16", 10936.76),
@@ -177,7 +192,7 @@ company_display = {
 # ============================================================
 # FIGURE
 # ============================================================
-fig = plt.figure(figsize=(10, 6.25), facecolor="#0f1419")
+fig = plt.figure(figsize=(13, 8.1), facecolor="#0f1419")
 ax = fig.add_axes([0.09, 0.12, 0.86, 0.73], facecolor="#1a1f2e")
 
 # Data prep
@@ -195,64 +210,7 @@ for i, (d, v, c, n) in enumerate(zip(dates, values, companies, names)):
 # ============================================================
 # LABELS - smart offsets
 # ============================================================
-manual_offsets = {
-    "Claude Fable 5.1":           (   6,   7),
-    "Grok 4.6":                   ( -66,  6),
-    "GLM-5.3":                    (   5,  6),
-    "GPT-5.6 Terra":              (-78,   6),
-    "Muse Spark 1.1":             (  6,   7),
-    "Claude Opus 4.8":            (-84,   5),
-    "GPT-5.6 Luna":               (  5,   6),
-    "Claude Opus 5":              (-10, 13),
-    "GPT-5.6 Sol":               (-72,  6),
-    "Kimi K2.7 Code":             (-70,  6),
-    "MiniMax-M3":                 (  4,  6),
-    "Claude Opus 4.7":            ( -6, -14),
-    "Claude Opus 4.8 High":       ( 4,  8),
-    "Claude Opus 4.8 Max":        ( 4, -10),
-    "Claude Fable 5 High":        ( 10,  16),
-    "Claude Fable 5 Max":         ( 10, -14),
-    "Claude Opus 4.6":            ( 4,  5),
-    "GPT-5.5":                    (-80,  8),
-    "Claude Sonnet 4.6":          ( 4, -10),
-    "Claude Sonnet 5":            ( 8,  10),
-    "Kimi K2.6":                  ( 4,  5),
-    "GPT-5.4":                    (-60, -11),
-    "GPT-5.3-Codex":              (-80,  5),
-    "GLM-5.2":                    (-58, 12),
-    "GLM-5.1":                    ( 4,  5),
-    "Gemini 3 Pro":               (-90, -10),
-    "Gemini 3.5 Flash":           ( 4, -10),
-    "Qwen 3.6 Plus":              ( 4,  5),
-    "Claude Opus 4.5":            (-90,  5),
-    "Grok 4.20":                  (-60,  5),
-    "GLM-5":                      (-40, -11),
-    "Qwen 3.6 Max":               ( 4,  5),
-    "Claude Sonnet 4.5":          (-90,  5),
-    "Gemini 3.1 Pro Custom Tools": ( 4,  5),
-    "Gemini 3 Flash":             (-80,  5),
-    "GPT-5.2":                    ( 4, -10),
-    "Deepseek V4 Pro":            ( 4,  5),
-    "GLM-4.7":                    ( 4,  5),
-    "GPT-5.1":                    (-60,  5),
-    "Kimi K2.5":                  ( 4, -10),
-    "Grok 4.1 Fast":              ( 4,  5),
-    "DeepSeek-V3.2":              (-80,  5),
-    "Gemini 3.1 Pro":             ( 4, -10),
-    "Gemini 2.5 Pro":             (-80,  5),
-    "Gemini 2.5 Flash":           ( 4, -10),
-    "Qwen 3.5 35B A3B":           ( 4,  5),
-    "Claude Haiku 4.5":           (-90, -11),
-    "Qwen 3.5 27B":               ( 4,  5),
-    "MiniMax-M2":                 (-75,  5),
-    "Qwen3 Max":                  ( 4,  5),
-    "Grok 4.3":                   ( 4,  5),
-    "Qwen 3.5 Plus":              ( 4,  5),
-    "Qwen3 235B A22B Thinking":   ( 4, -12),
-    "GPT-OSS-120b":               (-80,  5),
-    "MiniMax-M2.5":               ( 4,  5),
-    "GPT-5 mini":                 (-60, -12),
-}
+manual_offsets = {}  # yerlesim asagidaki cakisma cozucusunde
 
 for i, (d, v, c, n) in enumerate(zip(dates, values, companies, names)):
     col = colors.get(c, "#888888")
@@ -274,14 +232,14 @@ for i, (d, v, c, n) in enumerate(zip(dates, values, companies, names)):
 # ============================================================
 ax.axhline(0, color="#e05252", linewidth=0.9, linestyle="--", alpha=0.7, zorder=3)
 ax.text(
-    datetime(2024, 2, 1), 80,
+    datetime(2026, 11, 5), 80,
     "Break-even ($0)",
     color="#e05252", fontsize=7, alpha=0.85
 )
 
 ax.axhline(500, color="#f0c040", linewidth=0.6, linestyle=":", alpha=0.5, zorder=3)
 ax.text(
-    datetime(2024, 2, 1), 550,
+    datetime(2026, 11, 5), 580,
     "Starting capital: $500",
     color="#f0c040", fontsize=6.5, alpha=0.75
 )
@@ -289,7 +247,7 @@ ax.text(
 # ============================================================
 # AXES
 # ============================================================
-ax.set_xlim(datetime(2024, 1, 1), datetime(2026, 8, 1))
+ax.set_xlim(datetime(2025, 2, 1), datetime(2027, 1, 20))
 ymin = min(values) - 300
 ymax = max(values) + 800
 ax.set_ylim(ymin, ymax)
@@ -334,7 +292,7 @@ fig.text(
 )
 fig.text(
     0.5, 0.895,
-    "51 Models  -  Source: andonlabs.com  -  Starting: $500 (1-year sim balance from $-31 to $11,182)",
+    "74 Models  -  Source: andonlabs.com  -  Starting: $500 (1-year sim balance from $-31 to $16,843)",
     ha="center", va="center", fontsize=7.5, color="#8090a8"
 )
 

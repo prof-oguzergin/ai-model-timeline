@@ -36,6 +36,7 @@ PAR = {
  'mimo-v2-6-pro': ('XiaomiMiMo/MiMo-V2.6-Pro-RL', 1020, 42, 'kart: 1.02T total / 42B activated', 'FP8', None),
  'minimax-m3-1-flash': ('MiniMaxAI/MiniMax-M3.1-Flash', 428, 23, 'kart: approximately 428B total; 23B activated', 'MXFP8', None),
  'qwen3-8-flash-next': ('Qwen/Qwen3.8-Flash-Next', 176, 6, 'kart: 125B, 6B activated, plus 51B n-gram embedding (+4B MTP haric)', None, 'ngram'),
+ 'glm-5-4': ('zai-org/GLM-5.4', 754, 40, 'HF safetensors toplami 753,99B; etkin 40B: AA model sayfasi, config.json (256 uzmandan 8) ile uyumlu, kartta yazmiyor', 'MXFP8', None),
  'glm-5-3-flash': ('zai-org/GLM-5.3-Flash', 320, 18, 'kart: 320B total, 18B active', 'FP8', None),
  'mimo-v2-6-flash': ('XiaomiMiMo/MiMo-V2.6-Flash-RL', 309, 15, 'kart: 309B total / 15B activated', 'FP8', None),
  'mistral-large-4': ('mistralai/Mistral-Large-4-1T-A52B', 1000, 52, 'kart: ~1T total / ~52B active', 'FP8', None),
@@ -88,13 +89,14 @@ LIS = {
 }
 # HF kaydinda lisans adi yazmayanlar: model kartindaki cumle
 LIS_EL = {
+ 'glm-5-4': ('GLM-5.4 (özel)', 'depo LICENSE: GLM-5.4 License'),
  'mistral-large-4': ('Mistral Ecosystem (özel)', 'kart: Mistral Ecosystem Open-Weight License'),
  'mistral-medium-3-5': ('Değiştirilmiş MIT', 'kart: Modified MIT License'),
 }
 CRE = {'Kimi': 'Moonshot', 'Institute of Foundation Models': 'IFM', 'Thinking Machines': 'Thinking Machines'}
 AD = {'DeepSeek V4.1 Flash 1214': 'DeepSeek V4.1 Flash', 'DeepSeek V4 Pro 0813': 'DeepSeek V4 Pro',
       'ERNIE 5.5 Flash Preview': 'ERNIE 5.5 Flash', 'Beam 1.0': 'Reflection Beam 1.0'}
-TARIH_EK = {'muse-glimmer': ('2026-08-10', 'AA Ekim 2026 yükü (_kod/ii_data_open.json)')}
+TARIH_EK = {'glm-5-4': ('2026-11-23', 'z.ai/blog/glm-5.4 (agirliklar 23 Ara 2026)'), 'muse-glimmer': ('2026-08-10', 'AA Ekim 2026 yükü (_kod/ii_data_open.json)')}
 
 
 def yukle(f):
@@ -133,7 +135,7 @@ for s in sluglar:
         lis, lnot = LIS.get(key), 'HF cardData: %s/%s' % (hf['license'], hf['license_name'])
     t = tarih.get(s)
     tk = 'AA model sayfası releases listesi'
-    if not t and s in TARIH_EK:
+    if s in TARIH_EK:
         t, tk = TARIH_EK[s]
     # AA parametre alani ile denetim (yalniz uyari)
     aap = o.get('parameters')

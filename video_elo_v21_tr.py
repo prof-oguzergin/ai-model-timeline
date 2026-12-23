@@ -11,41 +11,53 @@ import pandas as pd
 
 # [tarih, endeks, model, sirket]
 DATA = [
-["2026-01-30", 939.0, "Vidu Q3 Pro", "Vidu"],
-["2026-01-30", 956.0, "Veo 3.1 Fast", "Google"],
-["2026-01-30", 965.0, "Veo 3.1", "Google"],
+["2026-01-30", 928.0, "Vidu Q3 Pro", "Vidu"],
+["2026-01-30", 950.0, "Veo 3.1 Fast", "Google"],
+["2026-01-30", 962.0, "Veo 3.1", "Google"],
 ["2026-02-04", 1000.0, "Kling 3.0 1080p (Pro)", "Kling"],
-["2026-02-04", 1021.0, "Kling 3.0 Omni 1080p (Pro)", "Kling"],
-["2026-02-09", 910.0, "Vidu Q3 Turbo", "Vidu"],
-["2026-03-01", 1137.0, "Dreamina Seedance 2.0", "ByteDance"],
-["2026-03-05", 841.0, "LTX-2.3 Fast", "Lightricks"],
-["2026-03-05", 884.0, "LTX-2.3 Pro", "Lightricks"],
-["2026-03-18", 1138.0, "SkyReels V4", "Skywork AI"],
-["2026-03-23", 981.0, "PixVerse V6", "PixVerse"],
-["2026-03-31", 949.0, "Veo 3.1 Lite", "Google"],
-["2026-04-07", 1032.0, "HappyHorse-1.0", "Alibaba-ATH"],
-["2026-05-01", 1056.0, "Grok Imagine Video 1.5", "xAI"],
-["2026-06-12", 1037.0, "Wan2.7-260612", "Alibaba"],
-["2026-06-22", 1049.0, "HappyHorse-1.1", "Alibaba-ATH"],
-["2026-07-01", 1138.0, "FLUX 3", "FLUX"],
-["2026-07-01", 1155.0, "Dreamina Seedance 2.5", "ByteDance"],
-["2026-07-01", 1161.0, "MiniMax H3 (768p)", "MiniMax"],
-["2026-08-01", 989.0, "Grok Imagine Video 1.5 Lite", "xAI"],
-["2026-08-01", 1064.0, "Agnes-Video-2.5", "Sapiens AI"],
-["2026-08-01", 1147.0, "MiniMax H3 Max", "Fal"],
-["2026-08-11", 939.0, "LTX-2.5 Pro", "Lightricks"],
-["2026-08-11", 943.0, "LTX-2.5 Fast", "Lightricks"],
-["2026-08-24", 1175.0, "Wan 3.0", "Alibaba"],
-["2026-08-27", 1128.0, "Gemini Omni Flash 1.1", "Google"],
-["2026-09-01", 828.0, "Boreal", "Creatify"],
+["2026-02-04", 1012.0, "Kling 3.0 Omni 1080p (Pro)", "Kling"],
+["2026-02-09", 900.0, "Vidu Q3 Turbo", "Vidu"],
+["2026-03-05", 828.0, "LTX-2.3 Fast", "Lightricks"],
+["2026-03-05", 878.0, "LTX-2.3 Pro", "Lightricks"],
+["2026-03-18", 1134.0, "SkyReels V4", "Skywork AI"],
+["2026-03-18", 1136.0, "Dreamina Seedance 2.0", "ByteDance"],
+["2026-03-23", 973.0, "PixVerse V6", "PixVerse"],
+["2026-03-31", 950.0, "Veo 3.1 Lite", "Google"],
+["2026-04-07", 1029.0, "HappyHorse-1.0", "Alibaba-ATH"],
+["2026-05-30", 1049.0, "Grok Imagine Video 1.5", "xAI"],
+["2026-06-12", 1031.0, "Wan2.7-260612", "Alibaba"],
+["2026-06-22", 1044.0, "HappyHorse-1.1", "Alibaba-ATH"],
+["2026-07-23", 1135.0, "FLUX 3", "FLUX"],
+["2026-07-30", 1162.0, "MiniMax H3 (768p)", "MiniMax"],
+["2026-07-31", 1152.0, "Dreamina Seedance 2.5", "ByteDance"],
+["2026-08-11", 931.0, "LTX-2.5 Pro", "Lightricks"],
+["2026-08-11", 933.0, "LTX-2.5 Fast", "Lightricks"],
+["2026-08-19", 1168.0, "Wan 3.0", "Alibaba"],
+["2026-08-22", 1068.0, "Agnes-Video-2.5", "Sapiens AI"],
+["2026-08-26", 987.0, "Grok Imagine Video 1.5 Lite", "xAI"],
+["2026-08-26", 1149.0, "MiniMax H3 Max", "Fal"],
+["2026-08-28", 1119.0, "Gemini Omni Flash 1.1", "Google"],
 ["2026-09-01", 1041.0, "MAGI-2 Preview", "Sand.ai"],
-["2026-09-01", 1129.0, "P-Video-2-Pro", "Pruna AI"],
-["2026-09-30", 1153.0, "HeyGen Video 1", "HeyGen"],
-["2026-09-30", 1168.0, "Utopai X", "Utopai"],
-["2026-10-01", 1155.0, "FLUX 3 Max", "Fal"],
-["2026-10-29", 1125.0, "Pika H3 Flex", "Pika"]
+["2026-09-15", 824.0, "Boreal", "Creatify"],
+["2026-09-17", 1124.0, "P-Video-2-Pro", "Pruna AI"],
+["2026-09-17", 1157.0, "Hyperflow H3", "Video Rebirth"],
+["2026-09-30", 1172.0, "Utopai X", "Utopai"],
+["2026-10-13", 1146.0, "HeyGen Video 1", "HeyGen"],
+["2026-10-15", 1143.0, "Kling 4.0", "Kling"],
+["2026-10-19", 1150.0, "FLUX 3 Max", "Fal"],
+["2026-10-22", 1043.0, "PixVerse V6 Max", "PixVerse"],
+["2026-10-29", 1119.0, "Pika H3 Flex", "Pika"],
+["2026-11-05", 1149.0, "Gemini Omni Flash 1.2", "Google"],
+["2026-11-12", 1117.0, "Dreamina Seedance 2.5 Flash (720p)", "ByteDance"],
+["2026-11-24", 1149.0, "MAGI-2", "Sand.ai"],
+["2026-12-07", 1197.0, "HappyWan", "Alibaba"],
+["2026-12-08", 1174.0, "Agnes Video 3.0 Preview", "Sapiens AI"],
+["2026-12-09", 1097.0, "FLUX 3.1 (Quality)", "FLUX"],
+["2026-12-14", 1269.0, "Kling 4.5 Preview", "Kling"],
+["2026-12-15", 1208.0, "PixVerse V7", "PixVerse"],
+["2026-12-16", 1262.0, "Muse Video 2 (720p)", "Meta"]
 ]
-L = {'ylabel': 'Video Kalite Elo (AA-Video-T2V v2.1)', 'title': 'Video Üretme Modellerinin Başarımı — Yeni Ölçek', 'sub': '{n} modelin körlemesine insan oylamasıyla Elo puanı ({lo} – {hi})  ·  sarı merdiven: o güne kadarki en iyi  ·  ölçek: AA-Video-T2V v2.1, 10 Kasım 2026 görüntüsü', 'growth': '{a:.0f} → {b:.0f}\n(+{d:.0f} puan)', 'cloud': 'diğer ölçülen modeller', 'credit': 'Kaynak: artificialanalysis.ai (Video Arena, v2.1)  ·  Derleyen: Prof. Dr. Oğuz Ergin'}
+L = {'ylabel': 'Video Kalite Elo (AA-Video-T2V v2.1)', 'title': 'Video Üretme Modellerinin Başarımı (Yeni Ölçek)', 'sub': '{n} modelin körlemesine insan oylamasıyla Elo puanı ({lo} – {hi})  ·  sarı merdiven: o güne kadarki en iyi  ·  ölçek: AA-Video-T2V v2.1, 23 Aralık 2026 görüntüsü', 'growth': '{a:.0f} → {b:.0f}\n(+{d:.0f} puan)', 'cloud': 'diğer ölçülen modeller', 'credit': 'Kaynak: artificialanalysis.ai (Video Arena, v2.1)  ·  Derleyen: Prof. Dr. Oğuz Ergin'}
 
 COLORS = {"Anthropic": "#d97757", "OpenAI": "#10a37f", "Google": "#4285F4", "xAI": "#1da1f2",
           "Meta": "#0668E1", "DeepSeek": "#ef4444", "Alibaba": "#7C3AED", "Moonshot": "#14B8A6",
@@ -62,6 +74,7 @@ COLORS = {"Anthropic": "#d97757", "OpenAI": "#10a37f", "Google": "#4285F4", "xAI
           "Meituan": "#fbbf24", "InclusionAI": "#9ca3af", "VectorSpaceLab": "#9ca3af",
           }
 OTHER = "#4a5160"
+ay_tr = lambda d: ["Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"][d.month - 1] + " " + str(d.year)
 
 df = pd.DataFrame(DATA, columns=["date", "ii", "name", "comp"])
 df["Date"] = pd.to_datetime(df["date"])
@@ -94,21 +107,23 @@ for _, r in fr.iterrows():
 
 # sinir etiketleri: PIKSEL uzayinda 2 boyutlu cakisma kontrolu
 # (kademe farki tek basina yetmiyor: noktalarin kendi yuksekligi de degisiyor)
-PX_DAY = (26 * 105 * 0.93) / max(1, (df["Date"].max() - df["Date"].min()).days)
+PX_DAY = (26 * 105 * 0.93) / max(1, (df["Date"].max() - df["Date"].min()).days + 120)
 YLIM = fr["ii"].max() + (fr["ii"].max() - min(df["ii"])) * 0.22
 PX_UNIT = (14 * 105 * 0.78) / max(1, YLIM - (min(df["ii"]) - 40))
 TIERS = [26, -34, 66, -74, 106, -114, 146, -154]
 x0 = df["Date"].min().toordinal()
 boxes = []
+noktalar = [((q["Date"].toordinal() - x0) * PX_DAY, q["ii"] * PX_UNIT) for _, q in fr.iterrows()]
 for _, r in fr.iterrows():
     cx = (r["Date"].toordinal() - x0) * PX_DAY
-    hw = len(r["name"]) * 4.8 + 18
+    hw = len(r["name"]) * 6.2 + 16
     tier = TIERS[-1]
     for t in TIERS:
-        cy = r["ii"] * PX_UNIT + t
-        if all(abs(cx - bx) > (hw + bw) or abs(cy - by) > 34 for bx, by, bw in boxes):
+        cy = r["ii"] * PX_UNIT + t * 105 / 72
+        if all(abs(cx - bx) > (hw + bw) or abs(cy - by) > 38 for bx, by, bw in boxes) and \
+           all(abs(cx - nx) > hw + 14 or abs(cy - ny) > 32 for nx, ny in noktalar if (nx, ny) != (cx, r["ii"] * PX_UNIT)):
             tier = t; break
-    boxes.append((cx, r["ii"] * PX_UNIT + tier, hw))
+    boxes.append((cx, r["ii"] * PX_UNIT + tier * 105 / 72, hw))
     ax.annotate(r["name"], (r["Date"], r["ii"]), xytext=(0, tier), textcoords="offset points",
                 fontsize=13, color="#e6edf3", fontweight="bold", ha="center", zorder=6,
                 bbox=dict(boxstyle="round,pad=0.30", fc="#161b22", ec=COLORS.get(r["comp"], OTHER), lw=1.6, alpha=.96),
@@ -124,15 +139,15 @@ ax.grid(True, axis="x", color="#161b22", lw=.7)
 for s in ax.spines.values(): s.set_color("#30363d")
 ax.tick_params(colors="#8b949e", labelsize=14)
 ax.xaxis.set_major_locator(mdates.MonthLocator(interval=3))
-ax.xaxis.set_major_formatter(mdates.DateFormatter("%b %Y"))
+ax.xaxis.set_major_formatter(plt.FuncFormatter(lambda x, _: ay_tr(mdates.num2date(x))))
 plt.setp(ax.get_xticklabels(), rotation=35, ha="right")
 
 # baslik + alt baslik
 son = fr.iloc[-1]
 bir_yil = fr.iloc[0]["ii"]
 plt.title(L["title"], fontsize=30, color="white", pad=54, fontweight="bold")
-ax.text(0.5, 1.045, L["sub"].format(n=len(df), lo=df["Date"].min().strftime("%b %Y"),
-                                    hi=df["Date"].max().strftime("%b %Y")),
+ax.text(0.5, 1.045, L["sub"].format(n=len(df), lo=ay_tr(df["Date"].min()),
+                                    hi=ay_tr(df["Date"].max())),
         transform=ax.transAxes, ha="center", fontsize=15, color="#8b949e", style="italic")
 
 # buyume kutusu
